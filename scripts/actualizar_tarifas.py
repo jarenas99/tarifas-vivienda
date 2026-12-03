@@ -217,6 +217,12 @@ def descargar_cfe():
         if s_anio: datos[s_anio] = str(hoy.year)
         if s_mes: datos[s_mes] = str(hoy.month)
         salida[t] = s.post(URL_CFE, data=datos, timeout=60).text
+    # Copia de diagnóstico: permite revisar el formulario si cambia la lectura.
+    (RAIZ / "muestras").mkdir(exist_ok=True)
+    (RAIZ / "muestras" / "cfe_portal.html").write_text(base, encoding="utf-8")
+    (RAIZ / "muestras" / "cfe_1.html").write_text(salida.get("1", ""), encoding="utf-8")
+    (RAIZ / "muestras" / "cfe_controles.txt").write_text(
+        f"tarifa={s_tar} anio={s_anio} mes={s_mes}\nselects={selects}\nocultos={list(ocultos)}\n", encoding="utf-8")
     return salida
 
 
