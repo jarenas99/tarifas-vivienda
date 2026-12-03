@@ -211,13 +211,17 @@ def _selector(html, fragmento):
                  if fragmento in x.get("name", "")), None)
 
 
-def consultar_cfe(s, url, mes, inicio_verano=4):
-    """Página de una tarifa para un mes. inicio_verano: mes en que inicia el verano (2 a 5) en 1A-1F."""
+def consultar_cfe(s, url, anio, mes, inicio_verano=4):
+    """Página de una tarifa para un año y mes. inicio_verano: mes en que inicia el verano (2 a 5) en 1A-1F."""
     html = s.get(url, timeout=60).text
-    ver = _selector(html, "ddMesVerano")
     extra = {}
+    sel_anio = _selector(html, "ddAnio")
+    if sel_anio and str(anio) != str(dt.date.today().year):
+        html = _postback(s, url, html, sel_anio, {sel_anio: str(anio)})
+        extra[sel_anio] = str(anio)
+    ver = _selector(html, "ddMesVerano")
     if ver:
-        html = _postback(s, url, html, ver, {ver: str(inicio_verano)})
+        html = _postback(s, url, html, ver, {**extra, ver: str(inicio_verano)})
         extra[ver] = str(inicio_verano)
     con = _selector(html, "ddMesConsulta")
     if not con:
@@ -225,11 +229,32 @@ def consultar_cfe(s, url, mes, inicio_verano=4):
     return _postback(s, url, html, con, {**extra, con: str(mes)})
 
 
+def meses_recientes(hoy=None):
+    """
+    Meses más recientes con precio publicado para cada temporada.
+    El verano son 6 meses consecutivos que inician entre febrero y mayo, así que:
+      - verano: el mes en curso si cae entre febrero y octubre; si no, el último octubre.
+      - fuera de verano: el mes en curso si no es mayo, junio ni julio (que siempre son verano); si no, abril.
+    Devuelve ((anio, mes, inicio_verano) verano, (anio, mes, inicio_verano) fuera).
+    """
+    hoy = hoy or dt.date.today()
+    a, m = hoy.year, hoy.month
+    if 2 <= m <= 10:
+        ver = (a, m, max(2, min(5, m)))
+    else:
+        ver = (a if m >= 11 else a - 1, 10, 5)
+    if m in (5, 6, 7):
+        fue = (a, 4, 5)
+    else:
+        fue = (a, m, 2 if m in (8, 9, 10) else 5)   # fuera del verano elegido
+    return ver, fue
+
+
 def descargar_cfe():
     """
     El portal de CFE tiene una página por tarifa doméstica (Tarifa1.aspx ... Tarifa1F.aspx) con
     selectores de año, mes de inicio del verano (1A-1F) y mes de consulta.
-    Devuelve {tarifa: {"verano": html, "fuera": html}}; verano = julio, fuera de verano = enero.
+    Devuelve {tarifa: {"verano": html, "fuera": html, "meses": {...}}} con los meses más recientes.
     """
     import requests
     s = requests.Session()
@@ -239,14 +264,16 @@ def descargar_cfe():
     except requests.exceptions.SSLError:
         s.verify = bundle_con_intermedio("app.cfe.mx")
     base = URL_CFE.rsplit("/", 1)[0] + "/Tarifas/Tarifa{}.aspx"
+    ver, fue = meses_recientes()
     salida = {}
     (RAIZ / "muestras").mkdir(exist_ok=True)
     for t in TARIFAS:
         url = base.format(t)
-        salida[t] = {"verano": consultar_cfe(s, url, 7), "fuera": consultar_cfe(s, url, 1)}
+        salida[t] = {"verano": consultar_cfe(s, url, *ver), "fuera": consultar_cfe(s, url, *fue),
+                     "meses": {"verano": f"{ver[0]}-{ver[1]:02d}", "fuera_verano": f"{fue[0]}-{fue[1]:02d}"}}
         if t in ("1", "1F"):
-            for k, h in salida[t].items():
-                (RAIZ / "muestras" / f"cfe_{t}_{k}.html").write_text(h, encoding="utf-8")
+            for k in ("verano", "fuera"):
+                (RAIZ / "muestras" / f"cfe_{t}_{k}.html").write_text(salida[t][k], encoding="utf-8")
     return salida
 
 
@@ -351,6 +378,9 @@ def main():
                     if vals:
                         prom[b] = round(sum(vals) / len(vals), 4)
                 if prom:
+                    meses = h.get("meses", {})
+                    if ver: ver["mes"] = meses.get("verano", "")
+                    if fue: fue["mes"] = meses.get("fuera_verano", "")
                     tarifas[t] = {**prom, "verano": ver, "fuera_verano": fue}
             else:
                 tarifas[t] = interpretar_cfe(h)
