@@ -143,6 +143,19 @@ def vigencia_de(texto):
 
 
 # ---------------------------------------------------------- Electricidad (CFE)
+def leer_certificado(datos, origen=""):
+    """Acepta el certificado en DER, PEM o PKCS#7 (.p7c/.p7b), que es como lo publican algunas autoridades."""
+    from cryptography import x509
+    from cryptography.hazmat.primitives.serialization import pkcs7
+    for f in (x509.load_der_x509_certificate, x509.load_pem_x509_certificate,
+              lambda d: pkcs7.load_der_pkcs7_certificates(d)[0], lambda d: pkcs7.load_pem_pkcs7_certificates(d)[0]):
+        try:
+            return f(datos)
+        except Exception:
+            pass
+    raise RuntimeError(f"No se pudo leer el certificado intermedio de {origen} ({datos[:40]!r})")
+
+
 def bundle_con_intermedio(host):
     """
     Algunos servidores (como app.cfe.mx) no envían el certificado intermedio. Los navegadores
@@ -166,10 +179,7 @@ def bundle_con_intermedio(host):
         if not urls:
             break
         datos = requests.get(urls[0], timeout=30).content
-        try:
-            actual = x509.load_der_x509_certificate(datos)
-        except ValueError:
-            actual = x509.load_pem_x509_certificate(datos)
+        actual = leer_certificado(datos, urls[0])
         pems.append(actual.public_bytes(Encoding.PEM).decode())
         if actual.issuer == actual.subject:
             break
