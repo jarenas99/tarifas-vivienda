@@ -252,24 +252,33 @@ def descargar_cfe():
 
 def interpretar_cfe(html):
     """
-    Extrae $/kWh de los bloques básico, intermedio (bajo/alto) y excedente de una página de CFE.
-    Lee fila por fila de las tablas: en cada fila con el nombre del bloque toma el último precio
-    con tres decimales (los rangos de consumo, como "1 a 75 kWh", no tienen decimales).
+    Extrae $/kWh de los bloques de una página de CFE. La tabla de cuotas tiene una fila por bloque:
+    ['Consumo básico', '1.110', 'por cada uno de los primeros 75 ...'].
+    Solo se leen filas sin tablas anidadas; el precio es la primera celda con tres decimales.
     """
     from bs4 import BeautifulSoup
-    sopa = BeautifulSoup(html, "html.parser")
-    bloques = [("intermedio_alto", "intermedio alto"), ("intermedio", "intermedio bajo"),
-               ("intermedio", "intermedio"), ("basico", "basico"), ("excedente", "excedente")]
     r = {}
-    for tr in sopa.find_all("tr"):
-        t = norm(tr.get_text(" "))
-        precios = re.findall(r"(?<![0-9.])([0-9]+\.[0-9]{3})(?![0-9])", t)
-        if not precios:
+    for tr in BeautifulSoup(html, "html.parser").find_all("tr"):
+        if tr.find("table"):
             continue
-        for clave, texto in bloques:
-            if texto in t:
-                r.setdefault(clave, float(precios[-1]))
-                break
+        celdas = [c.get_text(" ", strip=True) for c in tr.find_all(["td", "th"])]
+        if len(celdas) < 2:
+            continue
+        etiqueta = norm(celdas[0])
+        precio = next((float(c) for c in celdas[1:] if re.fullmatch(r"[0-9]+\.[0-9]{3}", c.strip())), None)
+        if precio is None or "consumo" not in etiqueta:
+            continue
+        if "intermedio alto" in etiqueta:
+            clave = "intermedio_alto"
+        elif "intermedio" in etiqueta:
+            clave = "intermedio"
+        elif "basico" in etiqueta:
+            clave = "basico"
+        elif "excedente" in etiqueta:
+            clave = "excedente"
+        else:
+            continue
+        r.setdefault(clave, precio)
     return r
 
 
@@ -334,8 +343,13 @@ def main():
         for t, h in paginas.items():
             if isinstance(h, dict):
                 ver, fue = interpretar_cfe(h["verano"]), interpretar_cfe(h["fuera"])
-                comunes = [b for b in ("basico", "intermedio", "excedente") if b in ver and b in fue]
-                prom = {b: round((ver[b] + fue[b]) / 2, 4) for b in comunes}  # 6 meses de verano y 6 fuera
+                # Promedio anual: 6 meses de verano y 6 fuera de verano. Si una temporada aún no tiene
+                # precios publicados (p. ej. el verano del año en curso), se usa la otra.
+                prom = {}
+                for b in ("basico", "intermedio", "excedente"):
+                    vals = [x[b] for x in (ver, fue) if b in x]
+                    if vals:
+                        prom[b] = round(sum(vals) / len(vals), 4)
                 if prom:
                     tarifas[t] = {**prom, "verano": ver, "fuera_verano": fue}
             else:
