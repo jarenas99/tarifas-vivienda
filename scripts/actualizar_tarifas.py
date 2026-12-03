@@ -189,11 +189,47 @@ def bundle_con_intermedio(host):
     return f.name
 
 
+def _postback(s, url, html, objetivo, valores):
+    """Simula el cambio de un selector en una página ASP.NET (WebForms)."""
+    from bs4 import BeautifulSoup
+    sopa = BeautifulSoup(html, "html.parser")
+    datos = {i["name"]: i.get("value", "") for i in sopa.select("input[type=hidden][name]")}
+    for sel in sopa.find_all("select"):
+        op = sel.find("option", selected=True) or sel.find("option")
+        if sel.get("name") and op is not None:
+            datos[sel["name"]] = op.get("value", "")
+    datos.update(valores)
+    datos["__EVENTTARGET"], datos["__EVENTARGUMENT"] = objetivo, ""
+    r = s.post(url, data=datos, timeout=60)
+    r.raise_for_status()
+    return r.text
+
+
+def _selector(html, fragmento):
+    from bs4 import BeautifulSoup
+    return next((x["name"] for x in BeautifulSoup(html, "html.parser").find_all("select")
+                 if fragmento in x.get("name", "")), None)
+
+
+def consultar_cfe(s, url, mes, inicio_verano=4):
+    """Página de una tarifa para un mes. inicio_verano: mes en que inicia el verano (2 a 5) en 1A-1F."""
+    html = s.get(url, timeout=60).text
+    ver = _selector(html, "ddMesVerano")
+    extra = {}
+    if ver:
+        html = _postback(s, url, html, ver, {ver: str(inicio_verano)})
+        extra[ver] = str(inicio_verano)
+    con = _selector(html, "ddMesConsulta")
+    if not con:
+        raise RuntimeError("No se encontró el selector de mes en " + url)
+    return _postback(s, url, html, con, {**extra, con: str(mes)})
+
+
 def descargar_cfe():
     """
-    El portal de CFE tiene una página por tarifa doméstica:
-    .../TarifasCRECasa/Tarifas/Tarifa1.aspx, Tarifa1A.aspx ... Tarifa1F.aspx.
-    Devuelve {tarifa: html} y guarda copias de diagnóstico en muestras/.
+    El portal de CFE tiene una página por tarifa doméstica (Tarifa1.aspx ... Tarifa1F.aspx) con
+    selectores de año, mes de inicio del verano (1A-1F) y mes de consulta.
+    Devuelve {tarifa: {"verano": html, "fuera": html}}; verano = julio, fuera de verano = enero.
     """
     import requests
     s = requests.Session()
@@ -206,11 +242,11 @@ def descargar_cfe():
     salida = {}
     (RAIZ / "muestras").mkdir(exist_ok=True)
     for t in TARIFAS:
-        r = s.get(base.format(t), timeout=60)
-        r.raise_for_status()
-        salida[t] = r.text
+        url = base.format(t)
+        salida[t] = {"verano": consultar_cfe(s, url, 7), "fuera": consultar_cfe(s, url, 1)}
         if t in ("1", "1F"):
-            (RAIZ / "muestras" / f"cfe_{t}.html").write_text(r.text, encoding="utf-8")
+            for k, h in salida[t].items():
+                (RAIZ / "muestras" / f"cfe_{t}_{k}.html").write_text(h, encoding="utf-8")
     return salida
 
 
@@ -294,12 +330,21 @@ def main():
             paginas = {t: Path(f).read_text(encoding="utf-8", errors="replace") for t, f in paginas.items()}
         else:
             paginas = descargar_cfe()
-        tarifas = {t: interpretar_cfe(h) for t, h in paginas.items()}
+        tarifas = {}
+        for t, h in paginas.items():
+            if isinstance(h, dict):
+                ver, fue = interpretar_cfe(h["verano"]), interpretar_cfe(h["fuera"])
+                comunes = [b for b in ("basico", "intermedio", "excedente") if b in ver and b in fue]
+                prom = {b: round((ver[b] + fue[b]) / 2, 4) for b in comunes}  # 6 meses de verano y 6 fuera
+                if prom:
+                    tarifas[t] = {**prom, "verano": ver, "fuera_verano": fue}
+            else:
+                tarifas[t] = interpretar_cfe(h)
         tarifas = {t: v for t, v in tarifas.items() if v}
         if not tarifas:
             raise RuntimeError("No se pudieron leer precios de CFE")
         for t, v in tarifas.items():
-            for b, p in v.items():
+            for b, p in ((b, p) for b, p in v.items() if isinstance(p, (int, float))):
                 if not (RANGO_ELEC[0] <= p <= RANGO_ELEC[1]):
                     raise SystemExit(f"Tarifa {t} {b} fuera de rango ({p}), no se publica.")
         nuevo["electricidad"] = {"fuente": "CFE · Tarifas domésticas de suministro básico", "url": URL_CFE,
