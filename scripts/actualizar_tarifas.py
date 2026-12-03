@@ -281,7 +281,8 @@ def interpretar_cfe(html):
     """
     Extrae $/kWh de los bloques de una página de CFE. La tabla de cuotas tiene una fila por bloque:
     ['Consumo básico', '1.110', 'por cada uno de los primeros 75 ...'].
-    Solo se leen filas sin tablas anidadas; el precio es la primera celda con tres decimales.
+    Solo se leen filas sin tablas anidadas; el precio es la primera celda con dos o tres decimales
+    (CFE a veces omite el cero final: 4.08 = 4.080).
     """
     from bs4 import BeautifulSoup
     r = {}
@@ -292,7 +293,7 @@ def interpretar_cfe(html):
         if len(celdas) < 2:
             continue
         etiqueta = norm(celdas[0])
-        precio = next((float(c) for c in celdas[1:] if re.fullmatch(r"[0-9]+\.[0-9]{3}", c.strip())), None)
+        precio = next((float(c) for c in celdas[1:] if re.fullmatch(r"[0-9]+\.[0-9]{2,3}", c.strip())), None)
         if precio is None or "consumo" not in etiqueta:
             continue
         if "intermedio alto" in etiqueta:
