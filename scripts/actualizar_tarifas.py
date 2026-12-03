@@ -1,0 +1,297 @@
+#!/usr/bin/env python3
+"""
+Servicio de tarifas · Programa Vivienda Sustentable (SENER-DGESE)
+
+Genera docs/tarifas.json con:
+  - Precios máximos de gas LP por región (CNE, publicación semanal).
+  - Tarifas domésticas de electricidad por bloque (CFE, publicación mensual).
+  - Catálogo municipio -> tarifa CFE y municipio -> región de gas LP.
+
+Uso:
+  python scripts/actualizar_tarifas.py                 # descarga de las fuentes oficiales
+  python scripts/actualizar_tarifas.py --muestra-gas muestras/cne.xlsx --muestra-cfe muestras/cfe_1.html
+                                                       # prueba con archivos guardados a mano
+
+Reglas de seguridad del servicio:
+  - Si una fuente falla, se conserva el último dato publicado de esa fuente (no se borra nada).
+  - Si un precio sale fuera de rango razonable, el script se detiene sin publicar.
+"""
+import argparse, csv, datetime as dt, io, json, re, sys, unicodedata
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+SALIDA = RAIZ / "docs" / "tarifas.json"
+CAT_CFE = RAIZ / "catalogos" / "municipios_tarifa_cfe.csv"
+
+URL_CNE = "https://www.gob.mx/cne/articulos/precios-maximos-de-gas-lp-399035"
+URL_CFE = "https://app.cfe.mx/Aplicaciones/CCFE/Tarifas/TarifasCRECasa/Casa.aspx"
+TARIFAS = ["1", "1A", "1B", "1C", "1D", "1E", "1F"]
+RANGO_GAS = (10.0, 40.0)    # $/kg con IVA
+RANGO_ELEC = (0.3, 8.0)     # $/kWh sin IVA
+UA = {"User-Agent": "Mozilla/5.0 (Programa Vivienda Sustentable SENER; servicio de tarifas)"}
+
+
+def norm(t):
+    """Texto en minúsculas, sin acentos ni espacios dobles (para comparar nombres)."""
+    t = unicodedata.normalize("NFKD", str(t or "")).encode("ascii", "ignore").decode()
+    return re.sub(r"\s+", " ", t).strip().lower()
+
+
+def num(x):
+    try:
+        return float(str(x).replace("$", "").replace(",", "").strip())
+    except ValueError:
+        return None
+
+
+# ---------------------------------------------------------------- Gas LP (CNE)
+def descargar_cne():
+    """Devuelve (bytes, nombre) del archivo vigente enlazado en la página de la CNE."""
+    import requests
+    from bs4 import BeautifulSoup
+    html = requests.get(URL_CNE, headers=UA, timeout=60).text
+    sopa = BeautifulSoup(html, "html.parser")
+    enlaces = [a["href"] for a in sopa.find_all("a", href=True)
+               if re.search(r"\.(xlsx?|pdf|csv)(\?|$)", a["href"], re.I)]
+    if not enlaces:
+        raise RuntimeError("No se encontró el archivo de precios en la página de la CNE")
+    url = enlaces[0] if enlaces[0].startswith("http") else "https://www.gob.mx" + enlaces[0]
+    r = requests.get(url, headers=UA, timeout=120)
+    r.raise_for_status()
+    return r.content, url.split("?")[0].rsplit("/", 1)[-1]
+
+
+def filas_de_archivo(contenido, nombre):
+    """Convierte el archivo de la CNE (Excel, CSV o PDF) en una lista de filas de texto."""
+    ext = nombre.lower().rsplit(".", 1)[-1]
+    if ext in ("xlsx", "xls"):
+        import pandas as pd
+        hojas = pd.read_excel(io.BytesIO(contenido), sheet_name=None, header=None, dtype=str)
+        return [[("" if str(c) == "nan" else str(c)) for c in fila]
+                for df in hojas.values() for fila in df.itertuples(index=False)]
+    if ext == "csv":
+        texto = contenido.decode("utf-8-sig", errors="replace")
+        return list(csv.reader(io.StringIO(texto)))
+    if ext == "pdf":
+        import pdfplumber
+        filas = []
+        with pdfplumber.open(io.BytesIO(contenido)) as pdf:
+            for pag in pdf.pages:
+                for tabla in pag.extract_tables() or []:
+                    filas += [[c or "" for c in f] for f in tabla]
+        return filas
+    raise RuntimeError(f"Formato no reconocido: {nombre}")
+
+
+def interpretar_cne(filas, texto_vigencia=""):
+    """
+    Busca la fila de encabezados (Entidad/Estado, Municipio, Región, $/kg, $/litro)
+    y arma las regiones y el catálogo municipio -> región.
+    AJUSTAR con un archivo de muestra real si cambian los nombres de las columnas.
+    """
+    enc = None
+    for i, f in enumerate(filas):
+        n = [norm(c) for c in f]
+        if any("municipio" in c for c in n) and any("kg" in c or "kilo" in c for c in n):
+            enc = (i, n)
+            break
+    if not enc:
+        raise RuntimeError("No se encontraron los encabezados esperados en la lista de la CNE")
+    i0, n = enc
+    col = lambda *claves: next((j for j, c in enumerate(n) if any(k in c for k in claves)), None)
+    c_edo, c_mun = col("entidad", "estado"), col("municipio")
+    c_reg, c_kg, c_lt = col("region"), col("kg", "kilo"), col("litro")
+    regiones, muni = {}, {}
+    edo_actual = ""
+    for f in filas[i0 + 1:]:
+        if c_mun is None or c_mun >= len(f):
+            continue
+        edo = (f[c_edo].strip() if c_edo is not None and c_edo < len(f) else "") or edo_actual
+        edo_actual = edo
+        mun = f[c_mun].strip()
+        kg = num(f[c_kg]) if c_kg is not None and c_kg < len(f) else None
+        lt = num(f[c_lt]) if c_lt is not None and c_lt < len(f) else None
+        if not mun or kg is None:
+            continue
+        reg = (f[c_reg].strip() if c_reg is not None and c_reg < len(f) else "") or f"{edo} · {mun}"
+        regiones.setdefault(reg, {"nombre": reg, "kg": kg, "litro": lt})
+        muni[(norm(edo), norm(mun))] = {"estado": edo, "municipio": mun, "region_gas": reg}
+    if not regiones:
+        raise RuntimeError("La lista de la CNE no trajo precios")
+    return regiones, muni, vigencia_de(texto_vigencia)
+
+
+MESES = {m: i + 1 for i, m in enumerate("enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split())}
+
+
+def vigencia_de(texto):
+    """Lee 'del 29 de noviembre al 5 de diciembre de 2026' o 'del 15 al 21 de noviembre de 2026'."""
+    hoy = dt.date.today()
+    t = norm(texto)
+    m = re.search(r"del? (\d{1,2})(?: de (\w+))?(?: de (\d{4}))? al (\d{1,2}) de (\w+)(?: de(?:l)? (\d{4}))?", t)
+    if m:
+        d1, mes1, a1, d2, mes2, a2 = m.groups()
+        mes1 = mes1 or mes2
+        if mes1 in MESES and mes2 in MESES:
+            a2 = int(a2 or hoy.year)
+            a1 = int(a1 or (a2 - 1 if MESES[mes1] > MESES[mes2] else a2))
+            return {"desde": dt.date(a1, MESES[mes1], int(d1)).isoformat(),
+                    "hasta": dt.date(a2, MESES[mes2], int(d2)).isoformat()}
+    # Sin fechas en el título: la CNE publica de domingo a sábado, se toma la semana en curso.
+    domingo = hoy - dt.timedelta(days=(hoy.weekday() + 1) % 7)
+    return {"desde": domingo.isoformat(), "hasta": (domingo + dt.timedelta(days=6)).isoformat()}
+
+
+# ---------------------------------------------------------- Electricidad (CFE)
+def descargar_cfe():
+    """
+    Consulta el portal de CFE (formulario ASP.NET) para cada tarifa doméstica del mes en curso.
+    Devuelve {tarifa: html}. Los nombres de los controles del formulario se leen de la página;
+    AJUSTAR con una página de muestra si el portal usa nombres distintos.
+    """
+    import requests
+    from bs4 import BeautifulSoup
+    s = requests.Session()
+    s.headers.update(UA)
+    base = s.get(URL_CFE, timeout=60).text
+    sopa = BeautifulSoup(base, "html.parser")
+    ocultos = {i["name"]: i.get("value", "") for i in sopa.select("input[type=hidden][name]")}
+    selects = {norm(sel.get("id", sel.get("name", ""))): sel.get("name") for sel in sopa.find_all("select")}
+    pick = lambda *k: next((v for kk, v in selects.items() if any(x in kk for x in k)), None)
+    s_tar, s_anio, s_mes = pick("tarifa"), pick("anio", "ano", "year"), pick("mes", "month")
+    hoy = dt.date.today()
+    salida = {}
+    for t in TARIFAS:
+        datos = dict(ocultos)
+        if s_tar: datos[s_tar] = t
+        if s_anio: datos[s_anio] = str(hoy.year)
+        if s_mes: datos[s_mes] = str(hoy.month)
+        salida[t] = s.post(URL_CFE, data=datos, timeout=60).text
+    return salida
+
+
+def interpretar_cfe(html):
+    """
+    Extrae $/kWh de los bloques básico, intermedio (bajo/alto) y excedente de una página de CFE.
+    Lee fila por fila de las tablas: en cada fila con el nombre del bloque toma el último precio
+    con tres decimales (los rangos de consumo, como "1 a 75 kWh", no tienen decimales).
+    """
+    from bs4 import BeautifulSoup
+    sopa = BeautifulSoup(html, "html.parser")
+    bloques = [("intermedio_alto", "intermedio alto"), ("intermedio", "intermedio bajo"),
+               ("intermedio", "intermedio"), ("basico", "basico"), ("excedente", "excedente")]
+    r = {}
+    for tr in sopa.find_all("tr"):
+        t = norm(tr.get_text(" "))
+        precios = re.findall(r"(?<![0-9.])([0-9]+\.[0-9]{3})(?![0-9])", t)
+        if not precios:
+            continue
+        for clave, texto in bloques:
+            if texto in t:
+                r.setdefault(clave, float(precios[-1]))
+                break
+    return r
+
+
+# ------------------------------------------------------------------- Catálogos
+def leer_catalogo_cfe():
+    """clave INEGI, estado, municipio, tarifa CFE (catálogo fijo, se revisa cada año)."""
+    cat = {}
+    if CAT_CFE.exists():
+        with open(CAT_CFE, encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                cat[(norm(r["estado"]), norm(r["municipio"]))] = r
+    return cat
+
+
+# ----------------------------------------------------------------- Principal
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--muestra-gas", help="Archivo de la CNE guardado a mano (xlsx, csv o pdf)")
+    ap.add_argument("--muestra-cfe", nargs="*", help="Páginas de CFE guardadas: tarifa=archivo.html")
+    a = ap.parse_args()
+
+    previo = json.loads(SALIDA.read_text(encoding="utf-8")) if SALIDA.exists() else {}
+    if previo.get("ejemplo"):
+        previo = {}
+    nuevo = {"esquema": "tarifas-vivienda/1", "ejemplo": False,
+             "actualizado": dt.datetime.now(dt.timezone(dt.timedelta(hours=-6))).isoformat(timespec="seconds"),
+             "fuentes": {}}
+
+    # Gas LP
+    try:
+        if a.muestra_gas:
+            p = Path(a.muestra_gas)
+            contenido, nombre = p.read_bytes(), p.name
+        else:
+            contenido, nombre = descargar_cne()
+        filas = filas_de_archivo(contenido, nombre)
+        titulo = " ".join(" ".join(map(str, f)) for f in filas[:6]) + " " + nombre
+        regiones, muni_gas, vig = interpretar_cne(filas, titulo)
+        malos = [r for r in regiones.values() if not (RANGO_GAS[0] <= r["kg"] <= RANGO_GAS[1])]
+        if malos:
+            raise SystemExit(f"Precios de gas fuera de rango, no se publica: {malos[:3]}")
+        nuevo["gas"] = {"fuente": "CNE · Precios máximos de gas LP por región y medio de venta",
+                        "url": URL_CNE, "vigencia": vig, "regiones": regiones}
+        nuevo["fuentes"]["gas"] = "ok"
+    except SystemExit:
+        raise
+    except Exception as e:
+        print("AVISO gas:", e, file=sys.stderr)
+        if "gas" not in previo:
+            raise SystemExit("Sin datos de gas y sin publicación previa: no se publica.")
+        nuevo["gas"], muni_gas = previo["gas"], None
+        nuevo["fuentes"]["gas"] = f"error, se conserva lo publicado: {e}"
+
+    # Electricidad
+    try:
+        if a.muestra_cfe:
+            paginas = dict(x.split("=", 1) for x in a.muestra_cfe)
+            paginas = {t: Path(f).read_text(encoding="utf-8", errors="replace") for t, f in paginas.items()}
+        else:
+            paginas = descargar_cfe()
+        tarifas = {t: interpretar_cfe(h) for t, h in paginas.items()}
+        tarifas = {t: v for t, v in tarifas.items() if v}
+        if not tarifas:
+            raise RuntimeError("No se pudieron leer precios de CFE")
+        for t, v in tarifas.items():
+            for b, p in v.items():
+                if not (RANGO_ELEC[0] <= p <= RANGO_ELEC[1]):
+                    raise SystemExit(f"Tarifa {t} {b} fuera de rango ({p}), no se publica.")
+        nuevo["electricidad"] = {"fuente": "CFE · Tarifas domésticas de suministro básico", "url": URL_CFE,
+                                 "vigencia": dt.date.today().replace(day=1).isoformat(), "iva": 0.16, "tarifas": tarifas}
+        nuevo["fuentes"]["electricidad"] = "ok"
+    except SystemExit:
+        raise
+    except Exception as e:
+        print("AVISO electricidad:", e, file=sys.stderr)
+        if "electricidad" not in previo:
+            raise SystemExit("Sin datos de electricidad y sin publicación previa: no se publica.")
+        nuevo["electricidad"] = previo["electricidad"]
+        nuevo["fuentes"]["electricidad"] = f"error, se conserva lo publicado: {e}"
+
+    # Municipios: región de gas (de la propia lista de la CNE) + tarifa CFE (catálogo fijo)
+    cat = leer_catalogo_cfe()
+    previos = {(norm(m["estado"]), norm(m["municipio"])): m for m in previo.get("municipios", [])}
+    base = muni_gas if muni_gas else {k: {"estado": v["estado"], "municipio": v["municipio"], "region_gas": v["region_gas"]}
+                                      for k, v in previos.items()}
+    municipios, sin_tarifa = [], 0
+    for k, m in base.items():
+        c = cat.get(k, {})
+        tarifa = c.get("tarifa") or previos.get(k, {}).get("tarifa") or ""
+        sin_tarifa += 0 if tarifa else 1
+        municipios.append({"clave": c.get("clave") or f"{m['estado']}|{m['municipio']}", "estado": m["estado"], "municipio": m["municipio"],
+                           "tarifa": tarifa, "region_gas": m["region_gas"]})
+    municipios.sort(key=lambda m: (norm(m["estado"]), norm(m["municipio"])))
+    nuevo["municipios"] = municipios
+    nuevo["fuentes"]["municipios_sin_tarifa_cfe"] = sin_tarifa
+
+    SALIDA.parent.mkdir(parents=True, exist_ok=True)
+    SALIDA.write_text(json.dumps(nuevo, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"Publicado {SALIDA.relative_to(RAIZ)}: {len(nuevo['gas']['regiones'])} regiones de gas, "
+          f"{len(nuevo['electricidad']['tarifas'])} tarifas CFE, {len(municipios)} municipios "
+          f"({sin_tarifa} sin tarifa CFE en el catálogo).")
+
+
+if __name__ == "__main__":
+    main()

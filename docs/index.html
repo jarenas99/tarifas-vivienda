@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="es"><meta charset="utf-8"><title>Servicio de tarifas · Vivienda Sustentable</title>
+<body style="font-family:'Noto Sans',Arial,sans-serif;max-width:720px;margin:40px auto;color:#1C1F22">
+<h1 style="color:#621132">Servicio de tarifas · Programa Vivienda Sustentable</h1>
+<p>Este sitio publica <a href="tarifas.json">tarifas.json</a>: precios máximos de gas LP (CNE) y tarifas domésticas de electricidad (CFE) por municipio, para la herramienta de estimación de ahorros de SENER-DGESE.</p>
+<p id="st">Cargando…</p>
+<script>fetch('tarifas.json').then(r=>r.json()).then(d=>{document.getElementById('st').textContent=(d.ejemplo?'DATOS DE EJEMPLO · ':'')+'Actualizado: '+d.actualizado+' · '+d.municipios.length+' municipios · gas semana '+d.gas.vigencia.desde+' a '+d.gas.vigencia.hasta+' · CFE desde '+d.electricidad.vigencia;});</script>
+</body></html>

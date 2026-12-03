@@ -1,0 +1,32 @@
+{
+  "esquema": "tarifas-vivienda/1",
+  "ejemplo": true,
+  "nota": "DATOS DE EJEMPLO para probar la conexión. No son tarifas oficiales; el servicio los reemplaza en su primera ejecución.",
+  "actualizado": "2026-12-03T14:00:00-06:00",
+  "electricidad": {
+    "fuente": "CFE · Tarifas domésticas de suministro básico",
+    "url": "https://app.cfe.mx/Aplicaciones/CCFE/Tarifas/TarifasCRECasa/Casa.aspx",
+    "vigencia": "2026-06-01",
+    "iva": 0.16,
+    "tarifas": {
+      "1":  {"basico": 1.125, "intermedio": 1.369, "excedente": 4.004}
+    }
+  },
+  "gas": {
+    "fuente": "CNE · Precios máximos de gas LP por región y medio de venta",
+    "url": "https://www.gob.mx/cne/articulos/precios-maximos-de-gas-lp-399035",
+    "vigencia": {"desde": "2026-11-29", "hasta": "2026-12-05"},
+    "regiones": {
+      "EJ-01": {"nombre": "Región de ejemplo Valle de México", "kg": 20.20, "litro": 10.91},
+      "EJ-02": {"nombre": "Región de ejemplo Guadalajara", "kg": 21.08, "litro": 11.38},
+      "EJ-03": {"nombre": "Región de ejemplo Monterrey", "kg": 20.18, "litro": 10.90}
+    }
+  },
+  "municipios": [
+    {"clave": "09015", "estado": "Ciudad de México", "municipio": "Cuauhtémoc", "tarifa": "1", "region_gas": "EJ-01"},
+    {"clave": "09007", "estado": "Ciudad de México", "municipio": "Iztapalapa", "tarifa": "1", "region_gas": "EJ-01"},
+    {"clave": "15106", "estado": "México", "municipio": "Toluca", "tarifa": "1", "region_gas": "EJ-01"},
+    {"clave": "14039", "estado": "Jalisco", "municipio": "Guadalajara", "tarifa": "1", "region_gas": "EJ-02"},
+    {"clave": "19039", "estado": "Nuevo León", "municipio": "Monterrey", "tarifa": "1", "region_gas": "EJ-03"}
+  ]
+}

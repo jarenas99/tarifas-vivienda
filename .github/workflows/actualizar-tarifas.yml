@@ -1,0 +1,37 @@
+name: Actualizar tarifas
+
+on:
+  schedule:
+    # Gas LP: la CNE publica los precios máximos de domingo a sábado.
+    # Se corre cada domingo y miércoles a las 08:17 (hora de la Ciudad de México = 14:17 UTC).
+    - cron: "17 14 * * 0,3"
+    # Electricidad: CFE actualiza cada mes. Se corre el día 2 de cada mes.
+    - cron: "17 14 2 * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+      - name: Descargar y publicar tarifas
+        run: python scripts/actualizar_tarifas.py
+      - name: Guardar cambios
+        run: |
+          if git diff --quiet docs/tarifas.json; then
+            echo "Sin cambios en las tarifas."
+          else
+            git config user.name "servicio-tarifas"
+            git config user.email "servicio-tarifas@users.noreply.github.com"
+            git add docs/tarifas.json
+            git commit -m "Tarifas actualizadas $(date -u +%Y-%m-%d)"
+            git push
+          fi
