@@ -1,10 +1,10 @@
 {
  "esquema": "tarifas-vivienda/1",
  "ejemplo": false,
- "actualizado": "2026-12-03T14:23:31-06:00",
+ "actualizado": "2026-12-03T14:24:39-06:00",
  "fuentes": {
   "gas": "ok",
-  "electricidad": "error, se conserva lo publicado: Unable to load PEM file. See https://cryptography.io/en/latest/faq/#why-can-t-i-import-my-pem-file for more details. MalformedFraming",
+  "electricidad": "error, se conserva lo publicado: No se pudieron leer precios de CFE",
   "municipios_sin_tarifa_cfe": 2463
  },
  "gas": {
