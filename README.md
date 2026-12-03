@@ -29,11 +29,11 @@ Reglas del servicio:
 
 1. En GitHub crea un repositorio **público** llamado `tarifas-vivienda` en la cuenta `jarenas99`. Debe ser público para que GitHub Pages sea gratuito; solo contiene tarifas oficiales que ya son públicas.
 2. Sube el contenido de esta carpeta, incluida la carpeta oculta `.github`.
-3. En **Settings → Pages**, elige *Deploy from a branch*, rama `main`, carpeta `/docs`.
+3. (Opcional) En **Settings → Pages**, elige *Deploy from a branch*, rama `main`, carpeta `/docs`.
 4. En **Settings → Actions → General**, en *Workflow permissions*, elige *Read and write permissions*.
 5. En **Actions → Actualizar tarifas**, pulsa *Run workflow* para la primera ejecución.
 
-El archivo queda publicado en `https://jarenas99.github.io/tarifas-vivienda/tarifas.json`, que es la dirección que trae configurada la herramienta (se puede cambiar en *Datos de la vivienda → Dirección del servicio de tarifas*).
+La herramienta lee el archivo directamente del repositorio en `https://raw.githubusercontent.com/jarenas99/tarifas-vivienda/main/docs/tarifas.json` (GitHub lo sirve con permiso para leerse desde cualquier página, con hasta 5 minutos de caché). No hace falta activar GitHub Pages; si se activa, también puede usarse `https://jarenas99.github.io/tarifas-vivienda/tarifas.json`. La dirección se cambia en *Datos de la vivienda → Dirección del servicio de tarifas*.
 
 Mientras no corra la primera actualización, `docs/tarifas.json` trae **datos de ejemplo** y la herramienta los marca como tales.
 
