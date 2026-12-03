@@ -191,38 +191,26 @@ def bundle_con_intermedio(host):
 
 def descargar_cfe():
     """
-    Consulta el portal de CFE (formulario ASP.NET) para cada tarifa doméstica del mes en curso.
-    Devuelve {tarifa: html}. Los nombres de los controles del formulario se leen de la página;
-    AJUSTAR con una página de muestra si el portal usa nombres distintos.
+    El portal de CFE tiene una página por tarifa doméstica:
+    .../TarifasCRECasa/Tarifas/Tarifa1.aspx, Tarifa1A.aspx ... Tarifa1F.aspx.
+    Devuelve {tarifa: html} y guarda copias de diagnóstico en muestras/.
     """
     import requests
-    from bs4 import BeautifulSoup
     s = requests.Session()
     s.headers.update(UA)
     try:
-        base = s.get(URL_CFE, timeout=60).text
+        s.get(URL_CFE, timeout=60)
     except requests.exceptions.SSLError:
         s.verify = bundle_con_intermedio("app.cfe.mx")
-        base = s.get(URL_CFE, timeout=60).text
-    sopa = BeautifulSoup(base, "html.parser")
-    ocultos = {i["name"]: i.get("value", "") for i in sopa.select("input[type=hidden][name]")}
-    selects = {norm(sel.get("id", sel.get("name", ""))): sel.get("name") for sel in sopa.find_all("select")}
-    pick = lambda *k: next((v for kk, v in selects.items() if any(x in kk for x in k)), None)
-    s_tar, s_anio, s_mes = pick("tarifa"), pick("anio", "ano", "year"), pick("mes", "month")
-    hoy = dt.date.today()
+    base = URL_CFE.rsplit("/", 1)[0] + "/Tarifas/Tarifa{}.aspx"
     salida = {}
-    for t in TARIFAS:
-        datos = dict(ocultos)
-        if s_tar: datos[s_tar] = t
-        if s_anio: datos[s_anio] = str(hoy.year)
-        if s_mes: datos[s_mes] = str(hoy.month)
-        salida[t] = s.post(URL_CFE, data=datos, timeout=60).text
-    # Copia de diagnóstico: permite revisar el formulario si cambia la lectura.
     (RAIZ / "muestras").mkdir(exist_ok=True)
-    (RAIZ / "muestras" / "cfe_portal.html").write_text(base, encoding="utf-8")
-    (RAIZ / "muestras" / "cfe_1.html").write_text(salida.get("1", ""), encoding="utf-8")
-    (RAIZ / "muestras" / "cfe_controles.txt").write_text(
-        f"tarifa={s_tar} anio={s_anio} mes={s_mes}\nselects={selects}\nocultos={list(ocultos)}\n", encoding="utf-8")
+    for t in TARIFAS:
+        r = s.get(base.format(t), timeout=60)
+        r.raise_for_status()
+        salida[t] = r.text
+        if t in ("1", "1F"):
+            (RAIZ / "muestras" / f"cfe_{t}.html").write_text(r.text, encoding="utf-8")
     return salida
 
 
