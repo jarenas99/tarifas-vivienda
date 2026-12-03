@@ -1,0 +1,3 @@
+tarifa=None anio=None mes=None
+selects={}
+ocultos=['__EVENTTARGET', '__EVENTARGUMENT', '__VIEWSTATE', '__VIEWSTATEGENERATOR', '__EVENTVALIDATION']
