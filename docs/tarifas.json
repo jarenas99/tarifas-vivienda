@@ -1,7 +1,7 @@
 {
  "esquema": "tarifas-vivienda/1",
  "ejemplo": false,
- "actualizado": "2026-12-03T14:29:59-06:00",
+ "actualizado": "2026-12-03T14:55:33-06:00",
  "fuentes": {
   "gas": "ok",
   "electricidad": "ok",
@@ -1124,112 +1124,118 @@
   "iva": 0.16,
   "tarifas": {
    "1": {
-    "basico": 1.119,
-    "intermedio": 1.361,
-    "excedente": 3.98,
+    "basico": 1.144,
+    "intermedio": 1.389,
+    "excedente": 4.054,
     "verano": {
-     "basico": 1.128,
-     "intermedio": 1.373,
-     "excedente": 4.016
+     "basico": 1.14,
+     "intermedio": 1.385,
+     "excedente": 4.054,
+     "mes": "2026-10"
     },
     "fuera_verano": {
-     "basico": 1.11,
-     "intermedio": 1.349,
-     "excedente": 3.944
+     "basico": 1.148,
+     "intermedio": 1.393,
+     "mes": "2026-12"
     }
    },
    "1A": {
-    "basico": 1.06,
-    "intermedio": 1.26,
-    "excedente": 3.98,
+    "basico": 1.0835,
+    "intermedio": 1.288,
+    "excedente": 4.054,
     "verano": {
-     "basico": 1.01,
-     "intermedio": 1.171,
-     "excedente": 4.016
+     "basico": 1.019,
+     "intermedio": 1.183,
+     "excedente": 4.054,
+     "mes": "2026-10"
     },
     "fuera_verano": {
-     "basico": 1.11,
-     "intermedio": 1.349,
-     "excedente": 3.944
+     "basico": 1.148,
+     "intermedio": 1.393,
+     "mes": "2026-12"
     }
    },
    "1B": {
-    "basico": 1.06,
-    "intermedio": 1.26,
-    "excedente": 3.98,
+    "basico": 1.0835,
+    "intermedio": 1.288,
+    "excedente": 4.054,
     "verano": {
-     "basico": 1.01,
-     "intermedio": 1.171,
-     "excedente": 4.016
+     "basico": 1.019,
+     "intermedio": 1.183,
+     "excedente": 4.054,
+     "mes": "2026-10"
     },
     "fuera_verano": {
-     "basico": 1.11,
-     "intermedio": 1.349,
-     "excedente": 3.944
+     "basico": 1.148,
+     "intermedio": 1.393,
+     "mes": "2026-12"
     }
    },
    "1C": {
-    "basico": 1.06,
-    "intermedio": 1.26,
-    "excedente": 3.98,
+    "basico": 1.0835,
+    "intermedio": 1.288,
+    "excedente": 4.054,
     "verano": {
-     "basico": 1.01,
-     "intermedio": 1.171,
-     "intermedio_alto": 1.505,
-     "excedente": 4.016
+     "basico": 1.019,
+     "intermedio": 1.183,
+     "intermedio_alto": 1.52,
+     "excedente": 4.054,
+     "mes": "2026-10"
     },
     "fuera_verano": {
-     "basico": 1.11,
-     "intermedio": 1.349,
-     "excedente": 3.944
+     "basico": 1.148,
+     "intermedio": 1.393,
+     "mes": "2026-12"
     }
    },
    "1D": {
-    "basico": 1.06,
-    "intermedio": 1.26,
-    "excedente": 3.98,
+    "basico": 1.0835,
+    "intermedio": 1.288,
+    "excedente": 4.054,
     "verano": {
-     "basico": 1.01,
-     "intermedio": 1.171,
-     "intermedio_alto": 1.505,
-     "excedente": 4.016
+     "basico": 1.019,
+     "intermedio": 1.183,
+     "excedente": 4.054,
+     "mes": "2026-10"
     },
     "fuera_verano": {
-     "basico": 1.11,
-     "intermedio": 1.349,
-     "excedente": 3.944
+     "basico": 1.148,
+     "intermedio": 1.393,
+     "mes": "2026-12"
     }
    },
    "1E": {
-    "basico": 0.9775,
-    "intermedio": 1.197,
-    "excedente": 3.98,
+    "basico": 1.001,
+    "intermedio": 1.2235,
+    "excedente": 4.054,
     "verano": {
-     "basico": 0.845,
-     "intermedio": 1.045,
-     "intermedio_alto": 1.356,
-     "excedente": 4.016
+     "basico": 0.854,
+     "intermedio": 1.054,
+     "intermedio_alto": 1.368,
+     "excedente": 4.054,
+     "mes": "2026-10"
     },
     "fuera_verano": {
-     "basico": 1.11,
-     "intermedio": 1.349,
-     "excedente": 3.944
+     "basico": 1.148,
+     "intermedio": 1.393,
+     "mes": "2026-12"
     }
    },
    "1F": {
-    "basico": 0.9775,
-    "intermedio": 1.197,
-    "excedente": 3.98,
+    "basico": 1.001,
+    "intermedio": 1.2235,
+    "excedente": 4.054,
     "verano": {
-     "basico": 0.845,
-     "intermedio": 1.045,
-     "intermedio_alto": 2.542,
-     "excedente": 4.016
+     "basico": 0.854,
+     "intermedio": 1.054,
+     "intermedio_alto": 2.566,
+     "excedente": 4.054,
+     "mes": "2026-10"
     },
     "fuera_verano": {
-     "basico": 1.11,
-     "intermedio": 1.349,
-     "excedente": 3.944
+     "basico": 1.148,
+     "intermedio": 1.393,
+     "mes": "2026-12"
     }
    }
   }
