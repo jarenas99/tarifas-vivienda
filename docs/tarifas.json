@@ -1,10 +1,10 @@
 {
  "esquema": "tarifas-vivienda/1",
  "ejemplo": false,
- "actualizado": "2026-12-03T14:27:16-06:00",
+ "actualizado": "2026-12-03T14:28:41-06:00",
  "fuentes": {
   "gas": "ok",
-  "electricidad": "error, se conserva lo publicado: No se pudieron leer precios de CFE",
+  "electricidad": "ok",
   "municipios_sin_tarifa_cfe": 2463
  },
  "gas": {
@@ -1120,9 +1120,119 @@
  "electricidad": {
   "fuente": "CFE · Tarifas domésticas de suministro básico",
   "url": "https://app.cfe.mx/Aplicaciones/CCFE/Tarifas/TarifasCRECasa/Casa.aspx",
-  "vigencia": "",
+  "vigencia": "2026-12-01",
   "iva": 0.16,
-  "tarifas": {}
+  "tarifas": {
+   "1": {
+    "basico": 1.119,
+    "intermedio": 3.98,
+    "excedente": 3.98,
+    "verano": {
+     "intermedio": 4.016,
+     "basico": 1.128,
+     "excedente": 4.016
+    },
+    "fuera_verano": {
+     "intermedio": 3.944,
+     "basico": 1.11,
+     "excedente": 3.944
+    }
+   },
+   "1A": {
+    "basico": 1.06,
+    "intermedio": 3.98,
+    "excedente": 3.98,
+    "verano": {
+     "intermedio": 4.016,
+     "basico": 1.01,
+     "excedente": 4.016
+    },
+    "fuera_verano": {
+     "intermedio": 3.944,
+     "basico": 1.11,
+     "excedente": 3.944
+    }
+   },
+   "1B": {
+    "basico": 1.06,
+    "intermedio": 3.98,
+    "excedente": 3.98,
+    "verano": {
+     "intermedio": 4.016,
+     "basico": 1.01,
+     "excedente": 4.016
+    },
+    "fuera_verano": {
+     "intermedio": 3.944,
+     "basico": 1.11,
+     "excedente": 3.944
+    }
+   },
+   "1C": {
+    "basico": 1.06,
+    "intermedio": 2.5575,
+    "excedente": 3.98,
+    "verano": {
+     "intermedio_alto": 4.016,
+     "basico": 1.01,
+     "intermedio": 1.171,
+     "excedente": 4.016
+    },
+    "fuera_verano": {
+     "intermedio": 3.944,
+     "basico": 1.11,
+     "excedente": 3.944
+    }
+   },
+   "1D": {
+    "basico": 1.06,
+    "intermedio": 2.5575,
+    "excedente": 3.98,
+    "verano": {
+     "intermedio_alto": 4.016,
+     "basico": 1.01,
+     "intermedio": 1.171,
+     "excedente": 4.016
+    },
+    "fuera_verano": {
+     "intermedio": 3.944,
+     "basico": 1.11,
+     "excedente": 3.944
+    }
+   },
+   "1E": {
+    "basico": 0.9775,
+    "intermedio": 2.4945,
+    "excedente": 3.98,
+    "verano": {
+     "intermedio_alto": 4.016,
+     "basico": 0.845,
+     "intermedio": 1.045,
+     "excedente": 4.016
+    },
+    "fuera_verano": {
+     "intermedio": 3.944,
+     "basico": 1.11,
+     "excedente": 3.944
+    }
+   },
+   "1F": {
+    "basico": 0.9775,
+    "intermedio": 2.4945,
+    "excedente": 3.98,
+    "verano": {
+     "intermedio_alto": 4.016,
+     "basico": 0.845,
+     "intermedio": 1.045,
+     "excedente": 4.016
+    },
+    "fuera_verano": {
+     "intermedio": 3.944,
+     "basico": 1.11,
+     "excedente": 3.944
+    }
+   }
+  }
  },
  "municipios": [
   {
