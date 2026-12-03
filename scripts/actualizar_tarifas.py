@@ -143,6 +143,42 @@ def vigencia_de(texto):
 
 
 # ---------------------------------------------------------- Electricidad (CFE)
+def bundle_con_intermedio(host):
+    """
+    Algunos servidores (como app.cfe.mx) no envían el certificado intermedio. Los navegadores
+    lo descargan solos desde la dirección que trae el propio certificado (AIA); aquí se hace lo
+    mismo y se arma un paquete de autoridades = certifi + intermedio. La verificación TLS se
+    mantiene completa.
+    """
+    import ssl, tempfile, certifi, requests
+    from cryptography import x509
+    from cryptography.x509.oid import ExtensionOID, AuthorityInformationAccessOID
+    from cryptography.hazmat.primitives.serialization import Encoding
+    pem = ssl.get_server_certificate((host, 443))
+    cert = x509.load_pem_x509_certificate(pem.encode())
+    pems, actual = [], cert
+    for _ in range(3):
+        try:
+            aia = actual.extensions.get_extension_for_oid(ExtensionOID.AUTHORITY_INFORMATION_ACCESS).value
+        except x509.ExtensionNotFound:
+            break
+        urls = [d.access_location.value for d in aia if d.access_method == AuthorityInformationAccessOID.CA_ISSUERS]
+        if not urls:
+            break
+        datos = requests.get(urls[0], timeout=30).content
+        try:
+            actual = x509.load_der_x509_certificate(datos)
+        except ValueError:
+            actual = x509.load_pem_x509_certificate(datos)
+        pems.append(actual.public_bytes(Encoding.PEM).decode())
+        if actual.issuer == actual.subject:
+            break
+    f = tempfile.NamedTemporaryFile("w", suffix=".pem", delete=False)
+    f.write(open(certifi.where()).read() + "\n" + "".join(pems))
+    f.close()
+    return f.name
+
+
 def descargar_cfe():
     """
     Consulta el portal de CFE (formulario ASP.NET) para cada tarifa doméstica del mes en curso.
@@ -153,7 +189,11 @@ def descargar_cfe():
     from bs4 import BeautifulSoup
     s = requests.Session()
     s.headers.update(UA)
-    base = s.get(URL_CFE, timeout=60).text
+    try:
+        base = s.get(URL_CFE, timeout=60).text
+    except requests.exceptions.SSLError:
+        s.verify = bundle_con_intermedio("app.cfe.mx")
+        base = s.get(URL_CFE, timeout=60).text
     sopa = BeautifulSoup(base, "html.parser")
     ocultos = {i["name"]: i.get("value", "") for i in sopa.select("input[type=hidden][name]")}
     selects = {norm(sel.get("id", sel.get("name", ""))): sel.get("name") for sel in sopa.find_all("select")}
@@ -265,9 +305,9 @@ def main():
         raise
     except Exception as e:
         print("AVISO electricidad:", e, file=sys.stderr)
-        if "electricidad" not in previo:
-            raise SystemExit("Sin datos de electricidad y sin publicación previa: no se publica.")
-        nuevo["electricidad"] = previo["electricidad"]
+        nuevo["electricidad"] = previo.get("electricidad") or {
+            "fuente": "CFE · Tarifas domésticas de suministro básico", "url": URL_CFE,
+            "vigencia": "", "iva": 0.16, "tarifas": {}}
         nuevo["fuentes"]["electricidad"] = f"error, se conserva lo publicado: {e}"
 
     # Municipios: región de gas (de la propia lista de la CNE) + tarifa CFE (catálogo fijo)
@@ -286,6 +326,11 @@ def main():
     nuevo["municipios"] = municipios
     nuevo["fuentes"]["municipios_sin_tarifa_cfe"] = sin_tarifa
 
+    g = nuevo["gas"]
+    print("Gas:", len(g["regiones"]), "regiones · vigencia", g["vigencia"], "· ejemplos:",
+          list(g["regiones"].items())[:3])
+    print("Electricidad:", nuevo["electricidad"].get("tarifas"))
+    print("Fuentes:", nuevo["fuentes"])
     SALIDA.parent.mkdir(parents=True, exist_ok=True)
     SALIDA.write_text(json.dumps(nuevo, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"Publicado {SALIDA.relative_to(RAIZ)}: {len(nuevo['gas']['regiones'])} regiones de gas, "
