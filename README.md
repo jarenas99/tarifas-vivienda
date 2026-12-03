@@ -67,14 +67,11 @@ Mientras no corra la primera actualización, `docs/tarifas.json` trae **datos de
 
 ## Estado actual (3 de diciembre de 2026)
 
-- **Gas LP (CNE): funcionando.** Se lee la lista oficial semanal: 220 regiones de precio y 2,468 municipios de los 32 estados.
-- **Electricidad (CFE): funcionando.** Se leen las páginas de cada tarifa del portal de CFE (`Tarifas/Tarifa1.aspx` … `Tarifa1F.aspx`). Para cada tarifa se consulta un mes de verano (julio) y uno fuera de verano (enero) del año en curso, con verano a partir de abril. Por bloque se publica el promedio anual (6 meses de cada temporada) y, por separado, los precios de cada temporada (`verano`, `fuera_verano`, incluido `intermedio_alto` en 1C a 1F). El campo `vigencia` es la fecha de consulta.
+- **Gas LP (CNE): funcionando.** Se lee la lista oficial semanal: 220 regiones de precio y 2,468 municipios de los 32 estados. En la herramienta, el usuario elige estado y municipio y se carga el precio máximo vigente.
+- **Electricidad (CFE): funcionando.** Se leen las páginas de cada tarifa del portal de CFE (`Tarifas/Tarifa1.aspx` … `Tarifa1F.aspx`) para los meses más recientes publicados: el último mes de verano y el mes más reciente fuera de verano. Por bloque se publica el promedio anual (6 meses de cada temporada) y los precios de cada temporada (`verano`, `fuera_verano`, con su mes, e `intermedio_alto` en 1C a 1F). CFE a veces publica precios con dos decimales (4.08 = 4.080); el lector acepta ambos.
+- **La tarifa CFE la elige el usuario** (aparece en su recibo de luz). CFE asigna la tarifa por localidad según su temperatura media mensual en verano, no por municipio, así que la herramienta no la deduce de la ubicación; solo toma el precio vigente de la tarifa elegida. El campo `tarifa` de `municipios` y el catálogo `catalogos/municipios_tarifa_cfe.csv` quedan como referencia opcional.
 - El servidor de CFE no envía completa su cadena de certificados; el script descarga el certificado intermedio desde la dirección que trae el propio certificado (como hace un navegador) y mantiene la verificación TLS.
 - `muestras/` guarda en cada ejecución una copia de las páginas de CFE de las tarifas 1 y 1F, para diagnóstico.
-
-## Pendiente
-
-**Catálogo municipio → tarifa CFE** (`catalogos/municipios_tarifa_cfe.csv`). Solo tiene 5 municipios. CFE no publica la tarifa que corresponde a cada municipio; conviene pedirla formalmente a CFE. Mientras tanto, en la herramienta el gas LP se llena solo para cualquier municipio, y la tarifa eléctrica se elige en la lista; su precio se toma automáticamente del servicio.
 
 ## Mantenimiento
 
