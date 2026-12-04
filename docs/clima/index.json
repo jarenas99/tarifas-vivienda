@@ -1,0 +1,1743 @@
+{
+ "esquema": "clima-vivienda/1",
+ "fuente": "climate.onebuilding.org · TMYx (año meteorológico típico)",
+ "url": "https://climate.onebuilding.org/WMO_Region_4_North_and_Central_America/MEX_Mexico/",
+ "actualizado": "2026-12-04",
+ "unidades": {
+  "t": "°C x10",
+  "v": "m/s x10 (10 m, campo abierto)",
+  "d": "grados desde el norte"
+ },
+ "estaciones": [
+  {
+   "id": "765710",
+   "nombre": "Aguascalientes",
+   "estado": "AGU",
+   "clave_edo": "AGU",
+   "lat": 21.8511,
+   "lon": -102.2911,
+   "periodo": "TMYx",
+   "tmed": 18.2
+  },
+  {
+   "id": "765700",
+   "nombre": "Isla Lobos",
+   "estado": "AGU",
+   "clave_edo": "AGU",
+   "lat": 21.467,
+   "lon": -97.2,
+   "periodo": "TMYx",
+   "tmed": 24.6
+  },
+  {
+   "id": "760500",
+   "nombre": "Ensenada",
+   "estado": "BCN",
+   "clave_edo": "BCN",
+   "lat": 31.667,
+   "lon": -116.567,
+   "periodo": "TMYx",
+   "tmed": 16.6
+  },
+  {
+   "id": "761510",
+   "nombre": "Isla Guadalupe",
+   "estado": "BCN",
+   "clave_edo": "BCN",
+   "lat": 29.17,
+   "lon": -118.32,
+   "periodo": "TMYx",
+   "tmed": 17.1
+  },
+  {
+   "id": "760053",
+   "nombre": "Mexicali-Taboada Intl Aeropuerto",
+   "estado": "BCN",
+   "clave_edo": "BCN",
+   "lat": 32.631,
+   "lon": -115.242,
+   "periodo": "TMYx",
+   "tmed": 23.7
+  },
+  {
+   "id": "760400",
+   "nombre": "Nuevo Leon",
+   "estado": "BCN",
+   "clave_edo": "BCN",
+   "lat": 32.4,
+   "lon": -115.183,
+   "periodo": "TMYx",
+   "tmed": 24.1
+  },
+  {
+   "id": "760550",
+   "nombre": "San Felipe",
+   "estado": "BCN",
+   "clave_edo": "BCN",
+   "lat": 31.033,
+   "lon": -114.85,
+   "periodo": "TMYx",
+   "tmed": 23.7
+  },
+  {
+   "id": "760013",
+   "nombre": "Tijuana-Rodriguez Intl Aeropuerto",
+   "estado": "BCN",
+   "clave_edo": "BCN",
+   "lat": 32.541,
+   "lon": -116.97,
+   "periodo": "TMYx",
+   "tmed": 16.9
+  },
+  {
+   "id": "767503",
+   "nombre": "Cabo San Lucas Intl Aeropuerto",
+   "estado": "BCS",
+   "clave_edo": "BCS",
+   "lat": 22.948,
+   "lon": -109.939,
+   "periodo": "TMYx",
+   "tmed": 24.3
+  },
+  {
+   "id": "764020",
+   "nombre": "Ciudad Constitucion",
+   "estado": "BCS",
+   "clave_edo": "BCS",
+   "lat": 24.95,
+   "lon": -111.7,
+   "periodo": "TMYx",
+   "tmed": 22.4
+  },
+  {
+   "id": "764050",
+   "nombre": "La Paz",
+   "estado": "BCS",
+   "clave_edo": "BCS",
+   "lat": 24.167,
+   "lon": -110.3,
+   "periodo": "TMYx",
+   "tmed": 24.8
+  },
+  {
+   "id": "764055",
+   "nombre": "La Paz-de Leon Intl Aeropuerto",
+   "estado": "BCS",
+   "clave_edo": "BCS",
+   "lat": 24.073,
+   "lon": -110.362,
+   "periodo": "TMYx",
+   "tmed": 24.1
+  },
+  {
+   "id": "763050",
+   "nombre": "Loreto Intl Aeropuerto",
+   "estado": "BCS",
+   "clave_edo": "BCS",
+   "lat": 25.989,
+   "lon": -111.348,
+   "periodo": "TMYx",
+   "tmed": 24.7
+  },
+  {
+   "id": "764056",
+   "nombre": "Los Cabos Intl Aeropuerto",
+   "estado": "BCS",
+   "clave_edo": "BCS",
+   "lat": 23.152,
+   "lon": -109.721,
+   "periodo": "TMYx",
+   "tmed": 24.6
+  },
+  {
+   "id": "763425",
+   "nombre": "Mulege",
+   "estado": "BCS",
+   "clave_edo": "BCS",
+   "lat": 26.907,
+   "lon": -111.968,
+   "periodo": "TMYx",
+   "tmed": 23.8
+  },
+  {
+   "id": "764010",
+   "nombre": "Puerto Cortes",
+   "estado": "BCS",
+   "clave_edo": "BCS",
+   "lat": 24.4667,
+   "lon": -111.8333,
+   "periodo": "TMYx",
+   "tmed": 20.9
+  },
+  {
+   "id": "762055",
+   "nombre": "Santa Rosalia",
+   "estado": "BCS",
+   "clave_edo": "BCS",
+   "lat": 27.3,
+   "lon": -112.283,
+   "periodo": "TMYx",
+   "tmed": 22.9
+  },
+  {
+   "id": "766961",
+   "nombre": "Campeche-Ignacio",
+   "estado": "CAM",
+   "clave_edo": "CAM",
+   "lat": 19.833,
+   "lon": -90.517,
+   "periodo": "TMYx",
+   "tmed": 26.0
+  },
+  {
+   "id": "766950",
+   "nombre": "Campeche-Ongay Intl Aeropuerto",
+   "estado": "CAM",
+   "clave_edo": "CAM",
+   "lat": 19.8364,
+   "lon": -90.5075,
+   "periodo": "TMYx",
+   "tmed": 26.3
+  },
+  {
+   "id": "767490",
+   "nombre": "Ciudad del Carmen",
+   "estado": "CAM",
+   "clave_edo": "CAM",
+   "lat": 18.65,
+   "lon": -91.783,
+   "periodo": "TMYx",
+   "tmed": 26.5
+  },
+  {
+   "id": "767493",
+   "nombre": "Ciudad del Carmen Intl Aeropuerto",
+   "estado": "CAM",
+   "clave_edo": "CAM",
+   "lat": 18.654,
+   "lon": -91.799,
+   "periodo": "TMYx",
+   "tmed": 27.2
+  },
+  {
+   "id": "768435",
+   "nombre": "Palizada",
+   "estado": "CAM",
+   "clave_edo": "CAM",
+   "lat": 18.25,
+   "lon": -92.083,
+   "periodo": "TMYx",
+   "tmed": 25.7
+  },
+  {
+   "id": "762250",
+   "nombre": "Chihuahua",
+   "estado": "CHH",
+   "clave_edo": "CHH",
+   "lat": 28.633,
+   "lon": -106.083,
+   "periodo": "TMYx",
+   "tmed": 18.7
+  },
+  {
+   "id": "762253",
+   "nombre": "Chihuahua-Villalobos Intl Aeropuerto",
+   "estado": "CHH",
+   "clave_edo": "CHH",
+   "lat": 28.703,
+   "lon": -105.965,
+   "periodo": "TMYx",
+   "tmed": 18.9
+  },
+  {
+   "id": "760753",
+   "nombre": "Ciudad Juarez-Gonzalez Intl Aeropuerto",
+   "estado": "CHH",
+   "clave_edo": "CHH",
+   "lat": 31.636,
+   "lon": -106.429,
+   "periodo": "TMYx",
+   "tmed": 18.8
+  },
+  {
+   "id": "763230",
+   "nombre": "Hidalgo del Parral",
+   "estado": "CHH",
+   "clave_edo": "CHH",
+   "lat": 26.933,
+   "lon": -105.667,
+   "periodo": "TMYx",
+   "tmed": 18.0
+  },
+  {
+   "id": "761220",
+   "nombre": "Nueva Casas Grandes",
+   "estado": "CHH",
+   "clave_edo": "CHH",
+   "lat": 30.367,
+   "lon": -107.95,
+   "periodo": "TMYx",
+   "tmed": 16.3
+  },
+  {
+   "id": "762200",
+   "nombre": "Temosachic",
+   "estado": "CHH",
+   "clave_edo": "CHH",
+   "lat": 28.95,
+   "lon": -107.817,
+   "periodo": "TMYx",
+   "tmed": 13.4
+  },
+  {
+   "id": "761300",
+   "nombre": "Villa Ahumada",
+   "estado": "CHH",
+   "clave_edo": "CHH",
+   "lat": 30.617,
+   "lon": -106.517,
+   "periodo": "TMYx",
+   "tmed": 19.2
+  },
+  {
+   "id": "768400",
+   "nombre": "Arriaga",
+   "estado": "CHP",
+   "clave_edo": "CHP",
+   "lat": 16.233,
+   "lon": -93.9,
+   "periodo": "TMYx",
+   "tmed": 27.1
+  },
+  {
+   "id": "760754",
+   "nombre": "Chiapa de Corzo-Corzo Intl Aeropuerto",
+   "estado": "CHP",
+   "clave_edo": "CHP",
+   "lat": 16.74,
+   "lon": -93.173,
+   "periodo": "TMYx",
+   "tmed": 23.8
+  },
+  {
+   "id": "768480",
+   "nombre": "Comitan de Dominguiz",
+   "estado": "CHP",
+   "clave_edo": "CHP",
+   "lat": 16.2319,
+   "lon": -92.1353,
+   "periodo": "TMYx",
+   "tmed": 18.5
+  },
+  {
+   "id": "768450",
+   "nombre": "San Cristobal de Las Casas-Jovel",
+   "estado": "CHP",
+   "clave_edo": "CHP",
+   "lat": 16.75,
+   "lon": -92.633,
+   "periodo": "TMYx",
+   "tmed": 16.5
+  },
+  {
+   "id": "769030",
+   "nombre": "Tapachula",
+   "estado": "CHP",
+   "clave_edo": "CHP",
+   "lat": 14.8872,
+   "lon": -92.2964,
+   "periodo": "TMYx",
+   "tmed": 26.9
+  },
+  {
+   "id": "769043",
+   "nombre": "Tapachula Intl Aeropuerto",
+   "estado": "CHP",
+   "clave_edo": "CHP",
+   "lat": 14.794,
+   "lon": -92.37,
+   "periodo": "TMYx",
+   "tmed": 27.0
+  },
+  {
+   "id": "768430",
+   "nombre": "Tuxtla Gutierrez",
+   "estado": "CHP",
+   "clave_edo": "CHP",
+   "lat": 16.7631,
+   "lon": -93.1475,
+   "periodo": "TMYx",
+   "tmed": 23.4
+  },
+  {
+   "id": "766800",
+   "nombre": "Cuidad Mexico Central",
+   "estado": "CMX",
+   "clave_edo": "CMX",
+   "lat": 19.4,
+   "lon": -99.183,
+   "periodo": "TMYx",
+   "tmed": 15.0
+  },
+  {
+   "id": "766793",
+   "nombre": "Cuidad Mexico-Mexico City Intl Aeropuerto-Juarez Intl Aeropuerto",
+   "estado": "CMX",
+   "clave_edo": "CMX",
+   "lat": 19.436,
+   "lon": -99.072,
+   "periodo": "TMYx",
+   "tmed": 16.3
+  },
+  {
+   "id": "763420",
+   "nombre": "Monclova",
+   "estado": "COA",
+   "clave_edo": "COA",
+   "lat": 26.9003,
+   "lon": -101.4339,
+   "periodo": "TMYx",
+   "tmed": 22.5
+  },
+  {
+   "id": "762430",
+   "nombre": "Nuevo Loredo-Piedras Negras Intl Aeropuerto",
+   "estado": "COA",
+   "clave_edo": "COA",
+   "lat": 28.627,
+   "lon": -100.535,
+   "periodo": "TMYx",
+   "tmed": 22.5
+  },
+  {
+   "id": "763900",
+   "nombre": "Saltillo",
+   "estado": "COA",
+   "clave_edo": "COA",
+   "lat": 25.3514,
+   "lon": -101.0239,
+   "periodo": "TMYx",
+   "tmed": 16.9
+  },
+  {
+   "id": "762800",
+   "nombre": "Sierra Mojada",
+   "estado": "COA",
+   "clave_edo": "COA",
+   "lat": 27.283,
+   "lon": -103.667,
+   "periodo": "TMYx",
+   "tmed": 20.9
+  },
+  {
+   "id": "763820",
+   "nombre": "Torreon",
+   "estado": "COA",
+   "clave_edo": "COA",
+   "lat": 25.52,
+   "lon": -103.4161,
+   "periodo": "TMYx",
+   "tmed": 22.9
+  },
+  {
+   "id": "766581",
+   "nombre": "Colima",
+   "estado": "COL",
+   "clave_edo": "COL",
+   "lat": 19.233,
+   "lon": -103.733,
+   "periodo": "TMYx",
+   "tmed": 23.4
+  },
+  {
+   "id": "766580",
+   "nombre": "Colima Aeropuerto",
+   "estado": "COL",
+   "clave_edo": "COL",
+   "lat": 19.277,
+   "lon": -103.577,
+   "periodo": "TMYx",
+   "tmed": 23.3
+  },
+  {
+   "id": "767230",
+   "nombre": "Isla Socorro",
+   "estado": "COL",
+   "clave_edo": "COL",
+   "lat": 18.717,
+   "lon": -110.95,
+   "periodo": "TMYx",
+   "tmed": 24.9
+  },
+  {
+   "id": "766540",
+   "nombre": "Manzanillo",
+   "estado": "COL",
+   "clave_edo": "COL",
+   "lat": 19.0444,
+   "lon": -104.3186,
+   "periodo": "TMYx",
+   "tmed": 26.6
+  },
+  {
+   "id": "766534",
+   "nombre": "Manzanillo-Playa de Oro Intl Aeropuerto",
+   "estado": "COL",
+   "clave_edo": "COL",
+   "lat": 19.145,
+   "lon": -104.559,
+   "periodo": "TMYx",
+   "tmed": 25.8
+  },
+  {
+   "id": "764230",
+   "nombre": "Durango",
+   "estado": "DUR",
+   "clave_edo": "DUR",
+   "lat": 24.0614,
+   "lon": -104.6006,
+   "periodo": "TMYx",
+   "tmed": 17.5
+  },
+  {
+   "id": "764235",
+   "nombre": "Durango-Guadalupe Intl Aeropuerto",
+   "estado": "DUR",
+   "clave_edo": "DUR",
+   "lat": 24.124,
+   "lon": -104.528,
+   "periodo": "TMYx",
+   "tmed": 17.2
+  },
+  {
+   "id": "763810",
+   "nombre": "Lerdo",
+   "estado": "DUR",
+   "clave_edo": "DUR",
+   "lat": 25.533,
+   "lon": -103.517,
+   "periodo": "TMYx",
+   "tmed": 22.1
+  },
+  {
+   "id": "763730",
+   "nombre": "Tepehuanes",
+   "estado": "DUR",
+   "clave_edo": "DUR",
+   "lat": 25.35,
+   "lon": -105.75,
+   "periodo": "TMYx",
+   "tmed": 13.7
+  },
+  {
+   "id": "768050",
+   "nombre": "Acapulco",
+   "estado": "GRO",
+   "clave_edo": "GRO",
+   "lat": 16.833,
+   "lon": -99.933,
+   "periodo": "TMYx",
+   "tmed": 27.6
+  },
+  {
+   "id": "768056",
+   "nombre": "Acapulco-Alvarez Intl Aeropuerto",
+   "estado": "GRO",
+   "clave_edo": "GRO",
+   "lat": 16.7628,
+   "lon": -99.7494,
+   "periodo": "TMYx",
+   "tmed": 27.3
+  },
+  {
+   "id": "767620",
+   "nombre": "Chilpancingo",
+   "estado": "GRO",
+   "clave_edo": "GRO",
+   "lat": 17.55,
+   "lon": -99.5,
+   "periodo": "TMYx",
+   "tmed": 21.5
+  },
+  {
+   "id": "767584",
+   "nombre": "Ixtapa-Zihuatanejo Intl Aeropuerto",
+   "estado": "GRO",
+   "clave_edo": "GRO",
+   "lat": 17.602,
+   "lon": -101.461,
+   "periodo": "TMYx",
+   "tmed": 26.7
+  },
+  {
+   "id": "767581",
+   "nombre": "Zihuatanejo",
+   "estado": "GRO",
+   "clave_edo": "GRO",
+   "lat": 17.65,
+   "lon": -101.45,
+   "periodo": "TMYx",
+   "tmed": 25.7
+  },
+  {
+   "id": "765770",
+   "nombre": "Guanajuato",
+   "estado": "GUA",
+   "clave_edo": "GUA",
+   "lat": 21.014,
+   "lon": -101.266,
+   "periodo": "TMYx",
+   "tmed": 18.3
+  },
+  {
+   "id": "765773",
+   "nombre": "Guanajuato Intl Aeropuerto",
+   "estado": "GUA",
+   "clave_edo": "GUA",
+   "lat": 20.983,
+   "lon": -101.483,
+   "periodo": "TMYx",
+   "tmed": 19.2
+  },
+  {
+   "id": "765752",
+   "nombre": "Leon-San Carlos Aeropuerto",
+   "estado": "GUA",
+   "clave_edo": "GUA",
+   "lat": 21.067,
+   "lon": -101.55,
+   "periodo": "TMYx",
+   "tmed": 18.4
+  },
+  {
+   "id": "766320",
+   "nombre": "Pachuca",
+   "estado": "HID",
+   "clave_edo": "HID",
+   "lat": 20.133,
+   "lon": -98.75,
+   "periodo": "TMYx",
+   "tmed": 14.7
+  },
+  {
+   "id": "766340",
+   "nombre": "Tulancingo",
+   "estado": "HID",
+   "clave_edo": "HID",
+   "lat": 20.0842,
+   "lon": -98.3575,
+   "periodo": "TMYx",
+   "tmed": 14.8
+  },
+  {
+   "id": "766560",
+   "nombre": "Ciudad Guzman",
+   "estado": "JAL",
+   "clave_edo": "JAL",
+   "lat": 19.717,
+   "lon": -103.467,
+   "periodo": "TMYx",
+   "tmed": 18.8
+  },
+  {
+   "id": "765190",
+   "nombre": "Colotlan",
+   "estado": "JAL",
+   "clave_edo": "JAL",
+   "lat": 22.1,
+   "lon": -103.267,
+   "periodo": "TMYx",
+   "tmed": 18.1
+  },
+  {
+   "id": "766120",
+   "nombre": "Guadalajara-Chapalita",
+   "estado": "JAL",
+   "clave_edo": "JAL",
+   "lat": 20.667,
+   "lon": -103.383,
+   "periodo": "TMYx",
+   "tmed": 20.0
+  },
+  {
+   "id": "766133",
+   "nombre": "Guadalajara-Costilla Intl Aeropuerto",
+   "estado": "JAL",
+   "clave_edo": "JAL",
+   "lat": 20.522,
+   "lon": -103.311,
+   "periodo": "TMYx",
+   "tmed": 20.0
+  },
+  {
+   "id": "766130",
+   "nombre": "Guadalajara-Santa Maria",
+   "estado": "JAL",
+   "clave_edo": "JAL",
+   "lat": 20.6,
+   "lon": -103.383,
+   "periodo": "TMYx",
+   "tmed": 20.0
+  },
+  {
+   "id": "765730",
+   "nombre": "Lagos de Moreno",
+   "estado": "JAL",
+   "clave_edo": "JAL",
+   "lat": 21.35,
+   "lon": -101.917,
+   "periodo": "TMYx",
+   "tmed": 18.8
+  },
+  {
+   "id": "766013",
+   "nombre": "Puerto Vallarta-Ordaz Intl Aeropuerto",
+   "estado": "JAL",
+   "clave_edo": "JAL",
+   "lat": 20.68,
+   "lon": -105.254,
+   "periodo": "TMYx",
+   "tmed": 25.3
+  },
+  {
+   "id": "766015",
+   "nombre": "Zapopan",
+   "estado": "JAL",
+   "clave_edo": "JAL",
+   "lat": 20.756,
+   "lon": -103.465,
+   "periodo": "TMYx",
+   "tmed": 20.2
+  },
+  {
+   "id": "766810",
+   "nombre": "Ciudad Universitaria-Geografia Univ",
+   "estado": "MEX",
+   "clave_edo": "MEX",
+   "lat": 19.317,
+   "lon": -99.183,
+   "periodo": "TMYx",
+   "tmed": 14.4
+  },
+  {
+   "id": "766700",
+   "nombre": "Fes Cuautitlan",
+   "estado": "MEX",
+   "clave_edo": "MEX",
+   "lat": 19.683,
+   "lon": -99.183,
+   "periodo": "TMYx",
+   "tmed": 15.3
+  },
+  {
+   "id": "769997",
+   "nombre": "Pasteje",
+   "estado": "MEX",
+   "clave_edo": "MEX",
+   "lat": 19.684,
+   "lon": -99.776,
+   "periodo": "TMYx",
+   "tmed": 12.5
+  },
+  {
+   "id": "766750",
+   "nombre": "Toluca de Lerdo",
+   "estado": "MEX",
+   "clave_edo": "MEX",
+   "lat": 19.283,
+   "lon": -99.683,
+   "periodo": "TMYx",
+   "tmed": 12.7
+  },
+  {
+   "id": "766753",
+   "nombre": "Toluca-Mateos Intl Aeropuerto",
+   "estado": "MEX",
+   "clave_edo": "MEX",
+   "lat": 19.337,
+   "lon": -99.566,
+   "periodo": "TMYx",
+   "tmed": 13.1
+  },
+  {
+   "id": "769995",
+   "nombre": "Lazaro Cardenas",
+   "estado": "MIC",
+   "clave_edo": "MIC",
+   "lat": 18.002,
+   "lon": -102.221,
+   "periodo": "TMYx",
+   "tmed": 25.8
+  },
+  {
+   "id": "766650",
+   "nombre": "Morelia",
+   "estado": "MIC",
+   "clave_edo": "MIC",
+   "lat": 19.7217,
+   "lon": -101.1831,
+   "periodo": "TMYx",
+   "tmed": 18.0
+  },
+  {
+   "id": "766655",
+   "nombre": "Morelia-Mujica Intl Aeropuerto",
+   "estado": "MIC",
+   "clave_edo": "MIC",
+   "lat": 19.85,
+   "lon": -101.026,
+   "periodo": "TMYx",
+   "tmed": 18.1
+  },
+  {
+   "id": "766546",
+   "nombre": "Uruapan-Rayon Intl Aeropuerto",
+   "estado": "MIC",
+   "clave_edo": "MIC",
+   "lat": 19.397,
+   "lon": -102.039,
+   "periodo": "TMYx",
+   "tmed": 18.1
+  },
+  {
+   "id": "766620",
+   "nombre": "Zamora de Hildago",
+   "estado": "MIC",
+   "clave_edo": "MIC",
+   "lat": 19.983,
+   "lon": -102.317,
+   "periodo": "TMYx",
+   "tmed": 19.3
+  },
+  {
+   "id": "767260",
+   "nombre": "Cuernavaca-Matamoros Intl Aeropuerto",
+   "estado": "MOR",
+   "clave_edo": "MOR",
+   "lat": 18.835,
+   "lon": -99.262,
+   "periodo": "TMYx",
+   "tmed": 21.5
+  },
+  {
+   "id": "767981",
+   "nombre": "Tequesquitengo",
+   "estado": "MOR",
+   "clave_edo": "MOR",
+   "lat": 18.617,
+   "lon": -99.25,
+   "periodo": "TMYx",
+   "tmed": 23.1
+  },
+  {
+   "id": "767270",
+   "nombre": "Zacatepec",
+   "estado": "MOR",
+   "clave_edo": "MOR",
+   "lat": 18.7,
+   "lon": -99.167,
+   "periodo": "TMYx",
+   "tmed": 22.7
+  },
+  {
+   "id": "765510",
+   "nombre": "Isla Marias",
+   "estado": "NAY",
+   "clave_edo": "NAY",
+   "lat": 21.533,
+   "lon": -106.633,
+   "periodo": "TMYx",
+   "tmed": 25.1
+  },
+  {
+   "id": "765560",
+   "nombre": "Tepic",
+   "estado": "NAY",
+   "clave_edo": "NAY",
+   "lat": 21.5189,
+   "lon": -104.8839,
+   "periodo": "TMYx",
+   "tmed": 21.9
+  },
+  {
+   "id": "763930",
+   "nombre": "Monterrey",
+   "estado": "NLE",
+   "clave_edo": "NLE",
+   "lat": 25.6825,
+   "lon": -100.2717,
+   "periodo": "TMYx",
+   "tmed": 21.9
+  },
+  {
+   "id": "763943",
+   "nombre": "Monterrey-Escobedo Intl Aeropuerto",
+   "estado": "NLE",
+   "clave_edo": "NLE",
+   "lat": 25.778,
+   "lon": -100.107,
+   "periodo": "TMYx",
+   "tmed": 22.7
+  },
+  {
+   "id": "763940",
+   "nombre": "Monterrey-del Norte Intl Aeropuerto",
+   "estado": "NLE",
+   "clave_edo": "NLE",
+   "lat": 25.8667,
+   "lon": -100.2333,
+   "periodo": "TMYx",
+   "tmed": 22.6
+  },
+  {
+   "id": "768485",
+   "nombre": "Bahias de Huatulco Intl Aeropuerto",
+   "estado": "OAX",
+   "clave_edo": "OAX",
+   "lat": 15.775,
+   "lon": -96.263,
+   "periodo": "TMYx",
+   "tmed": 26.6
+  },
+  {
+   "id": "767730",
+   "nombre": "Huajuapan de Leon",
+   "estado": "OAX",
+   "clave_edo": "OAX",
+   "lat": 17.8,
+   "lon": -97.767,
+   "periodo": "TMYx",
+   "tmed": 18.7
+  },
+  {
+   "id": "767502",
+   "nombre": "Ixtepec Aeropuerto",
+   "estado": "OAX",
+   "clave_edo": "OAX",
+   "lat": 16.449,
+   "lon": -95.094,
+   "periodo": "TMYx",
+   "tmed": 27.2
+  },
+  {
+   "id": "768300",
+   "nombre": "Ixtepec Aeropuerto",
+   "estado": "OAX",
+   "clave_edo": "OAX",
+   "lat": 16.467,
+   "lon": -95.1,
+   "periodo": "TMYx",
+   "tmed": 26.1
+  },
+  {
+   "id": "767750",
+   "nombre": "Oaxaca-Xoxocotlan Intl Aeropuerto",
+   "estado": "OAX",
+   "clave_edo": "OAX",
+   "lat": 17.002,
+   "lon": -96.721,
+   "periodo": "TMYx",
+   "tmed": 18.9
+  },
+  {
+   "id": "768055",
+   "nombre": "Pinotepa Natl Aeropuerto",
+   "estado": "OAX",
+   "clave_edo": "OAX",
+   "lat": 16.35,
+   "lon": -98.067,
+   "periodo": "TMYx",
+   "tmed": 25.9
+  },
+  {
+   "id": "768550",
+   "nombre": "Puerto Angel-San Pedro Pochutla",
+   "estado": "OAX",
+   "clave_edo": "OAX",
+   "lat": 15.6678,
+   "lon": -96.4897,
+   "periodo": "TMYx",
+   "tmed": 26.9
+  },
+  {
+   "id": "768556",
+   "nombre": "Puerto Escondido Intl Aeropuerto",
+   "estado": "OAX",
+   "clave_edo": "OAX",
+   "lat": 15.877,
+   "lon": -97.089,
+   "periodo": "TMYx",
+   "tmed": 26.3
+  },
+  {
+   "id": "768330",
+   "nombre": "Salina Cruz",
+   "estado": "OAX",
+   "clave_edo": "OAX",
+   "lat": 16.167,
+   "lon": -95.183,
+   "periodo": "TMYx",
+   "tmed": 27.7
+  },
+  {
+   "id": "766850",
+   "nombre": "Puebla",
+   "estado": "PUE",
+   "clave_edo": "PUE",
+   "lat": 19.055,
+   "lon": -98.1633,
+   "periodo": "TMYx",
+   "tmed": 16.5
+  },
+  {
+   "id": "767375",
+   "nombre": "Tehuacan",
+   "estado": "PUE",
+   "clave_edo": "PUE",
+   "lat": 18.497,
+   "lon": -97.42,
+   "periodo": "TMYx",
+   "tmed": 16.4
+  },
+  {
+   "id": "766250",
+   "nombre": "Queretaro",
+   "estado": "QUE",
+   "clave_edo": "QUE",
+   "lat": 20.5634,
+   "lon": -100.3694,
+   "periodo": "TMYx",
+   "tmed": 17.9
+  },
+  {
+   "id": "765950",
+   "nombre": "Cancun Intl Aeropuerto",
+   "estado": "ROO",
+   "clave_edo": "ROO",
+   "lat": 21.0289,
+   "lon": -86.8522,
+   "periodo": "TMYx",
+   "tmed": 26.3
+  },
+  {
+   "id": "767510",
+   "nombre": "Chetumal",
+   "estado": "ROO",
+   "clave_edo": "ROO",
+   "lat": 18.50361,
+   "lon": -88.30527,
+   "periodo": "TMYx",
+   "tmed": 26.6
+  },
+  {
+   "id": "767500",
+   "nombre": "Chetumal Intl Aeropuerto",
+   "estado": "ROO",
+   "clave_edo": "ROO",
+   "lat": 18.5006,
+   "lon": -88.3278,
+   "periodo": "TMYx",
+   "tmed": 26.7
+  },
+  {
+   "id": "766490",
+   "nombre": "Cozumel Intl Aeropuerto",
+   "estado": "ROO",
+   "clave_edo": "ROO",
+   "lat": 20.517,
+   "lon": -86.933,
+   "periodo": "TMYx",
+   "tmed": 26.3
+  },
+  {
+   "id": "766980",
+   "nombre": "Felipe Carrillo Puerto",
+   "estado": "ROO",
+   "clave_edo": "ROO",
+   "lat": 19.7,
+   "lon": -87.9,
+   "periodo": "TMYx",
+   "tmed": 26.2
+  },
+  {
+   "id": "765990",
+   "nombre": "Isla Mujeres",
+   "estado": "ROO",
+   "clave_edo": "ROO",
+   "lat": 21.2,
+   "lon": -86.717,
+   "periodo": "TMYx",
+   "tmed": 26.2
+  },
+  {
+   "id": "997395",
+   "nombre": "Yucatan Basin Buoy",
+   "estado": "ROO",
+   "clave_edo": "ROO",
+   "lat": 19.918,
+   "lon": -84.938,
+   "periodo": "TMYx",
+   "tmed": 27.4
+  },
+  {
+   "id": "763110",
+   "nombre": "Choix",
+   "estado": "SIN",
+   "clave_edo": "SIN",
+   "lat": 26.733,
+   "lon": -108.283,
+   "periodo": "TMYx",
+   "tmed": 23.3
+  },
+  {
+   "id": "764125",
+   "nombre": "Cuidad Culiacan",
+   "estado": "SIN",
+   "clave_edo": "SIN",
+   "lat": 24.817,
+   "lon": -107.4,
+   "periodo": "TMYx",
+   "tmed": 24.5
+  },
+  {
+   "id": "764120",
+   "nombre": "Culiacan",
+   "estado": "SIN",
+   "clave_edo": "SIN",
+   "lat": 24.635,
+   "lon": -107.4411,
+   "periodo": "TMYx",
+   "tmed": 25.0
+  },
+  {
+   "id": "763615",
+   "nombre": "Los Mochis-Valle del Fuerte Intl Aeropuerto",
+   "estado": "SIN",
+   "clave_edo": "SIN",
+   "lat": 25.685,
+   "lon": -109.081,
+   "periodo": "TMYx",
+   "tmed": 24.5
+  },
+  {
+   "id": "764580",
+   "nombre": "Mazatlan",
+   "estado": "SIN",
+   "clave_edo": "SIN",
+   "lat": 23.2172,
+   "lon": -106.4111,
+   "periodo": "TMYx",
+   "tmed": 25.0
+  },
+  {
+   "id": "764593",
+   "nombre": "Mazatlan-Buelna Intl Aeropuerto",
+   "estado": "SIN",
+   "clave_edo": "SIN",
+   "lat": 23.161,
+   "lon": -106.266,
+   "periodo": "TMYx",
+   "tmed": 24.3
+  },
+  {
+   "id": "765850",
+   "nombre": "Matlapa",
+   "estado": "SLP",
+   "clave_edo": "SLP",
+   "lat": 21.317,
+   "lon": -98.817,
+   "periodo": "TMYx",
+   "tmed": 23.2
+  },
+  {
+   "id": "765810",
+   "nombre": "Rioverde",
+   "estado": "SLP",
+   "clave_edo": "SLP",
+   "lat": 21.933,
+   "lon": -99.983,
+   "periodo": "TMYx",
+   "tmed": 21.0
+  },
+  {
+   "id": "765390",
+   "nombre": "San Luis Potosi",
+   "estado": "SLP",
+   "clave_edo": "SLP",
+   "lat": 22.1758,
+   "lon": -100.9875,
+   "periodo": "TMYx",
+   "tmed": 17.1
+  },
+  {
+   "id": "765430",
+   "nombre": "Tamuin",
+   "estado": "SLP",
+   "clave_edo": "SLP",
+   "lat": 22.0,
+   "lon": -98.767,
+   "periodo": "TMYx",
+   "tmed": 24.9
+  },
+  {
+   "id": "761130",
+   "nombre": "Altar",
+   "estado": "SON",
+   "clave_edo": "SON",
+   "lat": 30.717,
+   "lon": -111.833,
+   "periodo": "TMYx",
+   "tmed": 23.0
+  },
+  {
+   "id": "762580",
+   "nombre": "Ciudad Obregon",
+   "estado": "SON",
+   "clave_edo": "SON",
+   "lat": 27.367,
+   "lon": -109.933,
+   "periodo": "TMYx",
+   "tmed": 24.4
+  },
+  {
+   "id": "762530",
+   "nombre": "Ciudad Obregon Intl Aeropuerto",
+   "estado": "SON",
+   "clave_edo": "SON",
+   "lat": 27.393,
+   "lon": -109.833,
+   "periodo": "TMYx",
+   "tmed": 24.0
+  },
+  {
+   "id": "762560",
+   "nombre": "Empalme",
+   "estado": "SON",
+   "clave_edo": "SON",
+   "lat": 27.9572,
+   "lon": -110.7975,
+   "periodo": "TMYx",
+   "tmed": 24.7
+  },
+  {
+   "id": "762550",
+   "nombre": "Guaymas",
+   "estado": "SON",
+   "clave_edo": "SON",
+   "lat": 27.9221,
+   "lon": -110.8824,
+   "periodo": "TMYx",
+   "tmed": 24.1
+  },
+  {
+   "id": "762555",
+   "nombre": "Guaymas Yanez Intl Aeropuerto",
+   "estado": "SON",
+   "clave_edo": "SON",
+   "lat": 27.969,
+   "lon": -110.925,
+   "periodo": "TMYx",
+   "tmed": 24.9
+  },
+  {
+   "id": "761600",
+   "nombre": "Hermosillo",
+   "estado": "SON",
+   "clave_edo": "SON",
+   "lat": 29.0784,
+   "lon": -110.931,
+   "periodo": "TMYx",
+   "tmed": 24.4
+  },
+  {
+   "id": "761180",
+   "nombre": "Nacozari de Garcia",
+   "estado": "SON",
+   "clave_edo": "SON",
+   "lat": 30.367,
+   "lon": -109.683,
+   "periodo": "TMYx",
+   "tmed": 18.9
+  },
+  {
+   "id": "760801",
+   "nombre": "Nogales Aeropuerto",
+   "estado": "SON",
+   "clave_edo": "SON",
+   "lat": 31.22913,
+   "lon": -110.9762,
+   "periodo": "TMYx",
+   "tmed": 17.3
+  },
+  {
+   "id": "760610",
+   "nombre": "Puerto Penasco",
+   "estado": "SON",
+   "clave_edo": "SON",
+   "lat": 31.3,
+   "lon": -113.55,
+   "periodo": "TMYx",
+   "tmed": 23.0
+  },
+  {
+   "id": "767430",
+   "nombre": "Villahermosa",
+   "estado": "TAB",
+   "clave_edo": "TAB",
+   "lat": 17.983,
+   "lon": -92.933,
+   "periodo": "TMYx",
+   "tmed": 26.7
+  },
+  {
+   "id": "767441",
+   "nombre": "Villahermosa-Bosque de-Saloya",
+   "estado": "TAB",
+   "clave_edo": "TAB",
+   "lat": 18.017,
+   "lon": -92.95,
+   "periodo": "TMYx",
+   "tmed": 25.9
+  },
+  {
+   "id": "767433",
+   "nombre": "Villahermosa-Perez Intl Aeropuerto",
+   "estado": "TAB",
+   "clave_edo": "TAB",
+   "lat": 17.983,
+   "lon": -92.817,
+   "periodo": "TMYx",
+   "tmed": 26.5
+  },
+  {
+   "id": "763490",
+   "nombre": "Camargo",
+   "estado": "TAM",
+   "clave_edo": "TAM",
+   "lat": 26.317,
+   "lon": -98.833,
+   "periodo": "TMYx",
+   "tmed": 24.4
+  },
+  {
+   "id": "764910",
+   "nombre": "Ciudad Victoria",
+   "estado": "TAM",
+   "clave_edo": "TAM",
+   "lat": 23.733,
+   "lon": -99.133,
+   "periodo": "TMYx",
+   "tmed": 23.0
+  },
+  {
+   "id": "764915",
+   "nombre": "Cuidad Victoria-Mendez Intl Aeropuerto",
+   "estado": "TAM",
+   "clave_edo": "TAM",
+   "lat": 23.0,
+   "lon": -98.958,
+   "periodo": "TMYx",
+   "tmed": 24.2
+  },
+  {
+   "id": "763990",
+   "nombre": "Matamoros City",
+   "estado": "TAM",
+   "clave_edo": "TAM",
+   "lat": 25.867,
+   "lon": -97.517,
+   "periodo": "TMYx",
+   "tmed": 23.6
+  },
+  {
+   "id": "763993",
+   "nombre": "Matamoros-Canales Intl Aeropuerto",
+   "estado": "TAM",
+   "clave_edo": "TAM",
+   "lat": 25.77,
+   "lon": -97.525,
+   "periodo": "TMYx",
+   "tmed": 23.9
+  },
+  {
+   "id": "762863",
+   "nombre": "Nuevo Laredo-Quetzalcoatl Intl Aeropuerto",
+   "estado": "TAM",
+   "clave_edo": "TAM",
+   "lat": 27.444,
+   "lon": -99.57,
+   "periodo": "TMYx",
+   "tmed": 23.6
+  },
+  {
+   "id": "763503",
+   "nombre": "Reynosa-Blanco Intl Aeropuerto",
+   "estado": "TAM",
+   "clave_edo": "TAM",
+   "lat": 26.009,
+   "lon": -98.229,
+   "periodo": "TMYx",
+   "tmed": 23.6
+  },
+  {
+   "id": "764990",
+   "nombre": "Soto la Marina",
+   "estado": "TAM",
+   "clave_edo": "TAM",
+   "lat": 23.767,
+   "lon": -98.2,
+   "periodo": "TMYx",
+   "tmed": 24.2
+  },
+  {
+   "id": "765480",
+   "nombre": "Tampico",
+   "estado": "TAM",
+   "clave_edo": "TAM",
+   "lat": 22.2,
+   "lon": -97.85,
+   "periodo": "TMYx",
+   "tmed": 24.7
+  },
+  {
+   "id": "765493",
+   "nombre": "Tampico-Mina Intl Aeropuerto",
+   "estado": "TAM",
+   "clave_edo": "TAM",
+   "lat": 22.296,
+   "lon": -97.866,
+   "periodo": "TMYx",
+   "tmed": 24.8
+  },
+  {
+   "id": "766830",
+   "nombre": "Tlaxcala",
+   "estado": "TLA",
+   "clave_edo": "TLA",
+   "lat": 19.325,
+   "lon": -98.2472,
+   "periodo": "TMYx",
+   "tmed": 15.2
+  },
+  {
+   "id": "766405",
+   "nombre": "Azcatlan",
+   "estado": "VER",
+   "clave_edo": "VER",
+   "lat": 20.283,
+   "lon": -97.717,
+   "periodo": "TMYx",
+   "tmed": 21.3
+  },
+  {
+   "id": "767410",
+   "nombre": "Coatzacoalcos",
+   "estado": "VER",
+   "clave_edo": "VER",
+   "lat": 18.1403,
+   "lon": -94.5108,
+   "periodo": "TMYx",
+   "tmed": 26.0
+  },
+  {
+   "id": "767810",
+   "nombre": "Coatzacoalcos",
+   "estado": "VER",
+   "clave_edo": "VER",
+   "lat": 18.15,
+   "lon": -94.417,
+   "periodo": "TMYx",
+   "tmed": 25.6
+  },
+  {
+   "id": "767380",
+   "nombre": "Cordoba",
+   "estado": "VER",
+   "clave_edo": "VER",
+   "lat": 18.9,
+   "lon": -96.933,
+   "periodo": "TMYx",
+   "tmed": 19.4
+  },
+  {
+   "id": "765820",
+   "nombre": "Gutierrez Zamora",
+   "estado": "VER",
+   "clave_edo": "VER",
+   "lat": 20.467,
+   "lon": -97.083,
+   "periodo": "TMYx",
+   "tmed": 24.2
+  },
+  {
+   "id": "998437",
+   "nombre": "La Mancha Beach",
+   "estado": "VER",
+   "clave_edo": "VER",
+   "lat": 19.6,
+   "lon": -96.383,
+   "periodo": "TMYx",
+   "tmed": 25.1
+  },
+  {
+   "id": "766875",
+   "nombre": "Lencero",
+   "estado": "VER",
+   "clave_edo": "VER",
+   "lat": 19.475,
+   "lon": -96.798,
+   "periodo": "TMYx",
+   "tmed": 20.1
+  },
+  {
+   "id": "767383",
+   "nombre": "Minatitlan Intl Aeropuerto",
+   "estado": "VER",
+   "clave_edo": "VER",
+   "lat": 18.103,
+   "lon": -94.581,
+   "periodo": "TMYx",
+   "tmed": 25.8
+  },
+  {
+   "id": "766421",
+   "nombre": "Nautla",
+   "estado": "VER",
+   "clave_edo": "VER",
+   "lat": 20.2,
+   "lon": -96.767,
+   "periodo": "TMYx",
+   "tmed": 24.0
+  },
+  {
+   "id": "767370",
+   "nombre": "Orizaba",
+   "estado": "VER",
+   "clave_edo": "VER",
+   "lat": 18.8656,
+   "lon": -97.0983,
+   "periodo": "TMYx",
+   "tmed": 17.3
+  },
+  {
+   "id": "765825",
+   "nombre": "Poza Rica Aeropuerto",
+   "estado": "VER",
+   "clave_edo": "VER",
+   "lat": 20.5,
+   "lon": -97.467,
+   "periodo": "TMYx",
+   "tmed": 23.7
+  },
+  {
+   "id": "766127",
+   "nombre": "Tihuatian-El Tajin Aeropuerto",
+   "estado": "VER",
+   "clave_edo": "VER",
+   "lat": 20.603,
+   "lon": -97.461,
+   "periodo": "TMYx",
+   "tmed": 24.5
+  },
+  {
+   "id": "766400",
+   "nombre": "Tuxpan",
+   "estado": "VER",
+   "clave_edo": "VER",
+   "lat": 20.96,
+   "lon": -97.4172,
+   "periodo": "TMYx",
+   "tmed": 24.6
+  },
+  {
+   "id": "766910",
+   "nombre": "Veracruz",
+   "estado": "VER",
+   "clave_edo": "VER",
+   "lat": 19.2,
+   "lon": -96.133,
+   "periodo": "TMYx",
+   "tmed": 25.0
+  },
+  {
+   "id": "766920",
+   "nombre": "Veracruz-Hacienda Ylang Ylang",
+   "estado": "VER",
+   "clave_edo": "VER",
+   "lat": 19.1431,
+   "lon": -96.1114,
+   "periodo": "TMYx",
+   "tmed": 25.7
+  },
+  {
+   "id": "766913",
+   "nombre": "Veracruz-Jara Intl Aeropuerto",
+   "estado": "VER",
+   "clave_edo": "VER",
+   "lat": 19.146,
+   "lon": -96.187,
+   "periodo": "TMYx",
+   "tmed": 25.6
+  },
+  {
+   "id": "766870",
+   "nombre": "Xalapa",
+   "estado": "VER",
+   "clave_edo": "VER",
+   "lat": 19.5125,
+   "lon": -96.9042,
+   "periodo": "TMYx",
+   "tmed": 18.3
+  },
+  {
+   "id": "765800",
+   "nombre": "Cayo Arenas Lighthouse",
+   "estado": "YUC",
+   "clave_edo": "YUC",
+   "lat": 22.11497,
+   "lon": -91.39791,
+   "periodo": "TMYx",
+   "tmed": 25.5
+  },
+  {
+   "id": "767501",
+   "nombre": "Chichen Itza Intl Aeropuerto",
+   "estado": "YUC",
+   "clave_edo": "YUC",
+   "lat": 20.641,
+   "lon": -88.446,
+   "periodo": "TMYx",
+   "tmed": 26.4
+  },
+  {
+   "id": "766430",
+   "nombre": "Isla Cayo Arcas",
+   "estado": "YUC",
+   "clave_edo": "YUC",
+   "lat": 20.217,
+   "lon": -91.967,
+   "periodo": "TMYx",
+   "tmed": 25.9
+  },
+  {
+   "id": "764900",
+   "nombre": "Isla Perez",
+   "estado": "YUC",
+   "clave_edo": "YUC",
+   "lat": 22.383,
+   "lon": -89.683,
+   "periodo": "TMYx",
+   "tmed": 25.6
+  },
+  {
+   "id": "766443",
+   "nombre": "Merida Licenciado",
+   "estado": "YUC",
+   "clave_edo": "YUC",
+   "lat": 20.933,
+   "lon": -89.667,
+   "periodo": "TMYx",
+   "tmed": 26.4
+  },
+  {
+   "id": "766440",
+   "nombre": "Merida-Rejon Intl Aeropuerto",
+   "estado": "YUC",
+   "clave_edo": "YUC",
+   "lat": 20.9469,
+   "lon": -89.6522,
+   "periodo": "TMYx",
+   "tmed": 26.5
+  },
+  {
+   "id": "765930",
+   "nombre": "Progreso",
+   "estado": "YUC",
+   "clave_edo": "YUC",
+   "lat": 21.2767,
+   "lon": -89.6539,
+   "periodo": "TMYx",
+   "tmed": 26.2
+  },
+  {
+   "id": "766420",
+   "nombre": "Triangulos Reefs",
+   "estado": "YUC",
+   "clave_edo": "YUC",
+   "lat": 20.91,
+   "lon": -92.22,
+   "periodo": "TMYx",
+   "tmed": 25.7
+  },
+  {
+   "id": "766470",
+   "nombre": "Valladolid",
+   "estado": "YUC",
+   "clave_edo": "YUC",
+   "lat": 20.683,
+   "lon": -88.2,
+   "periodo": "TMYx",
+   "tmed": 25.8
+  },
+  {
+   "id": "765180",
+   "nombre": "Huejucar",
+   "estado": "ZAC",
+   "clave_edo": "ZAC",
+   "lat": 22.383,
+   "lon": -103.367,
+   "periodo": "TMYx",
+   "tmed": 16.7
+  },
+  {
+   "id": "766134",
+   "nombre": "San Jose Del Cabo",
+   "estado": "ZAC",
+   "clave_edo": "ZAC",
+   "lat": 22.667,
+   "lon": -102.55,
+   "periodo": "TMYx",
+   "tmed": 15.7
+  },
+  {
+   "id": "764710",
+   "nombre": "Sombrerete",
+   "estado": "ZAC",
+   "clave_edo": "ZAC",
+   "lat": 23.633,
+   "lon": -103.65,
+   "periodo": "TMYx",
+   "tmed": 15.5
+  },
+  {
+   "id": "765260",
+   "nombre": "Zacatecas",
+   "estado": "ZAC",
+   "clave_edo": "ZAC",
+   "lat": 22.75,
+   "lon": -102.5,
+   "periodo": "TMYx",
+   "tmed": 16.0
+  },
+  {
+   "id": "765250",
+   "nombre": "Zacatecas-La Bufa Hill",
+   "estado": "ZAC",
+   "clave_edo": "ZAC",
+   "lat": 22.783,
+   "lon": -102.567,
+   "periodo": "TMYx",
+   "tmed": 15.4
+  },
+  {
+   "id": "765255",
+   "nombre": "Zacatecas-Ruiz Intl Aeropuerto",
+   "estado": "ZAC",
+   "clave_edo": "ZAC",
+   "lat": 22.897,
+   "lon": -102.687,
+   "periodo": "TMYx",
+   "tmed": 16.3
+  }
+ ]
+}
