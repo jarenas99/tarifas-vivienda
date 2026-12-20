@@ -1,7 +1,7 @@
 {
  "esquema": "tarifas-vivienda/1",
  "ejemplo": false,
- "actualizado": "2026-12-16T16:11:37-06:00",
+ "actualizado": "2026-12-20T12:20:28-06:00",
  "fuentes": {
   "gas": "ok",
   "electricidad": "ok",
@@ -11,8 +11,8 @@
   "fuente": "CNE · Precios máximos de gas LP por región y medio de venta",
   "url": "https://www.gob.mx/cne/articulos/precios-maximos-de-gas-lp-399035",
   "vigencia": {
-   "desde": "2026-12-13",
-   "hasta": "2026-12-19"
+   "desde": "2026-12-20",
+   "hasta": "2026-12-26"
   },
   "regiones": {
    "1": {
