@@ -1,10 +1,10 @@
 {
  "esquema": "tarifas-vivienda/1",
  "ejemplo": false,
- "actualizado": "2026-12-20T12:20:28-06:00",
+ "actualizado": "2026-12-23T13:57:27-06:00",
  "fuentes": {
   "gas": "ok",
-  "electricidad": "ok",
+  "electricidad": "error, se conserva lo publicado: No se pudieron leer precios de CFE",
   "municipios_sin_tarifa_cfe": 2463
  },
  "gas": {
