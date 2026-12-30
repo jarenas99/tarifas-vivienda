@@ -1,7 +1,7 @@
 {
  "esquema": "tarifas-vivienda/1",
  "ejemplo": false,
- "actualizado": "2026-12-27T12:52:13-06:00",
+ "actualizado": "2026-12-30T17:37:48-06:00",
  "fuentes": {
   "gas": "ok",
   "electricidad": "error, se conserva lo publicado: No se pudieron leer precios de CFE",
